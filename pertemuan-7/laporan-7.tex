@@ -187,7 +187,7 @@ Komponen \texttt{Canvas Panel} bertindak sebagai kontainer induk berorientasi ko
 Guna memperkaya umpan balik sensorik pemain (\textit{visual feedback}), UMG menyediakan panel editor linimasa \textit{Widget Animation} \cite{epic-widget-animation}. Pengembang dapat memanipulasi sub-jalur \textit{Transform (Translation X, Y)} untuk menghasilkan efek getaran cepat (\textit{shake/jiggle}) saat nilai darah mengalami perubahan, memperjelas persepsi bahaya saat karakter menerima kerusakan \cite{modul7}.
 
 \section{Pemisahan Ketergantungan via Blueprint Interface dan Game Instance}
-Dalam perancangan perangkat lunak game berorientasi objek, ketergantungan langsung antar-kelas (\textit{hard-casting}) merupakan pola anti-desain yang meningkatkan beban komputasi dan memicu kesalahan sirkular \cite{epic-blueprint-interface}. Unreal Engine mengatasi kendala ini melalui pemanfaatan \textit{Blueprint Interface} (BPI). BPI mendefinisikan kontrak fungsi tanpa implementasi konkret, memungkinkan komunikasi antar-aktor tanpa memerlukan referensi kelas spesifik \cite{epic-blueprint-interface}.
+Dalam perancangan perangkat lunak game berorientasi objek, ketergantungan langsung antar-kelas (\textit{hard-casting}) merupakan pola anti-desain yang meningkatkan beban komputasi dan memicu kesalahan sirkular \cite{epic-blueprint-interface}. Unreal Engine mengatasi kendala ini melalui pemanfaatan \textit{Blueprint Interface} (BPI). BPI mendefinisikan kontrak fungsi tanpa implementasi konkret, memungkinkan komunikasi antar-aktor tanpa memerlukan referensi kelas spesifik \cite{epic-blueprint-interface}. Perbandingan mendalam antara kedua pendekatan tersebut dipaparkan pada Tabel \ref{tab:komparasi-casting-interface}.
 
 \begin{table}[H]
 	\centering
@@ -408,7 +408,7 @@ Praktikum Pertemuan 7 dilaksanakan menggunakan Unreal Engine 5.8 pada basis proy
 \clearpage
 
 \section{Hasil Akhir}
-Pengujian sistem terintegrasi dilakukan langsung di dalam editor Unreal Engine 5.8 dengan membuka level \textbf{LV\_Praktikum} dan menekan tombol \textbf{Play} (PIE). Saat sesi permainan dimulai, antarmuka HUD (\texttt{WBP\_HUD}) berhasil dimunculkan secara otomatis di sudut kiri atas layar pemain dengan indikator bilah darah (\texttt{HealthBar}) berwarna hijau terang dalam kondisi terisi penuh (100\%).
+Pengujian sistem terintegrasi dilakukan langsung di dalam editor Unreal Engine 5.8 dengan membuka level \textbf{LV\_Praktikum} dan menekan tombol \textbf{Play} (PIE). Saat sesi permainan dimulai, antarmuka HUD (\texttt{WBP\_HUD}) berhasil dimunculkan secara otomatis di sudut kiri atas layar pemain dengan indikator bilah darah (\texttt{HealthBar}) berwarna hijau terang dalam kondisi terisi penuh (100\%), sebagaimana ditunjukkan pada Gambar \ref{fig:hasil-akhir-gameplay}.
 
 \begin{figure}[H]
 	\centering
