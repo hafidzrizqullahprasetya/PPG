@@ -1,39 +1,27 @@
 # Praktikum Pengembangan Game
 
-## Informasi Mata Kuliah
+Kumpulan laporan praktikum mata kuliah Praktikum Pengembangan Game (PPG), Sarjana Terapan Teknologi Rekayasa Perangkat Lunak, Universitas Gadjah Mada. Praktikum memakai Unreal Engine 5.8.
 
-- **Perguruan Tinggi:** Universitas Gadjah Mada
-- **Program Studi:** Sarjana Terapan Teknologi Rekayasa Perangkat Lunak
-- **Semester:** Gasal 2026/2027
-- **Mata Kuliah:** Praktikum Pengembangan Game
-- **Kode Mata Kuliah:** -
-- **Bobot:** 2 SKS
+| | |
+|---|---|
+| Kode | SVPL261504 |
+| Bobot | 2 SKS |
+| Semester | Gasal 2026/2027 |
+| Dosen | Yusron Fuadi, S.Sn., M.Sn. |
+| Mahasiswa | Hafidz Rizqullah Prasetya (NIU 535493, PL5A1) |
 
-## Deskripsi
+## Isi
 
-Repositori ini digunakan untuk menyimpan dokumentasi dan hasil praktikum mata kuliah **Praktikum Pengembangan Game**.
+| Folder | Topik |
+|---|---|
+| `pertemuan-1` | Kontrak perkuliahan (modul saja) |
+| `pertemuan-2` | Navigasi Unreal Engine |
+| `pertemuan-3` | Variable dan condition pada Blueprint |
+| `pertemuan-4` | Interface, component, dan collision |
+| `pertemuan-5` | Game Instance dan SaveGame |
+| `pertemuan-6` | Landscape, rig, retarget, dan animasi |
+| `pertemuan-7` | Aset FAB dan Widget Blueprint |
+| `uts-kelompok` | Game Design Document UTS kelompok |
+| `template-pertemuan` | Template laporan LaTeX |
 
-Materi praktikum berfokus pada penerapan teknik pengembangan game menggunakan engine, tools, dan pemrograman yang relevan.
-
-## Tujuan Praktikum
-
-Praktikum ini bertujuan untuk membantu mahasiswa:
-
-- Memahami konsep dasar pengembangan game.
-- Menerapkan logika, desain, dan mekanik game secara praktis.
-- Menggunakan engine/tools pengembangan game (mis. Unity/Godot).
-- Mendokumentasikan proses dan hasil praktikum secara sistematis.
-
-## Identitas Mahasiswa
-
-- **Nama:** Hafidz Rizqullah Prasetya
-- **NIU:** 535493 (NIM: 24/535493/SV/24243)
-- **Kelas:** PL5A1
-
-## Dosen Pengampu
-
-Informasi dosen pengampu akan ditambahkan kemudian.
-
-## Periode Perkuliahan
-
-Semester Gasal Tahun Akademik 2026/2027.
+`HAFIDZ_535493_PPG.zip` berisi project Unreal yang dipakai selama praktikum. Setiap folder pertemuan berisi modul, sumber laporan (`.tex`), gambar di `images/`, dan PDF akhir. Penamaan PDF mengikuti [ATURAN_NAMA_FILE_LAPORAN.md](ATURAN_NAMA_FILE_LAPORAN.md).
