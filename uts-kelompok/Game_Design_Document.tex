@@ -1,7 +1,7 @@
 \documentclass[a4paper,oneside,11pt]{report}
 
 %======================================================================
-% PAKET-PAKET UTAMA
+% PAKET UTAMA (GDD PROFESIONAL + TABEL STANDAR MICROSOFT WORD)
 %======================================================================
 \usepackage{fontspec}
 \IfFontExistsTF{Times New Roman}{%
@@ -27,170 +27,160 @@
 \usepackage{tocloft}
 \usepackage{bookmark}
 \usepackage{microtype}
-\usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
 \usepackage{titlesec}
 \usepackage{enumitem}
-\usepackage{tcolorbox}
-\tcbuselibrary{skins,breakable}
-\usepackage{fontawesome5}
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
 
 %======================================================================
-% PENGATURAN GEOMETRI & TYPOGRAPHY
+% GEOMETRI, TIPOGRAFI, DAN PENGATURAN ANTI RUANG KOSONG
 %======================================================================
 \geometry{
-  left=2.8cm,
-  right=2.3cm,
-  top=2.5cm,
-  bottom=2.5cm,
+  left=2.6cm,
+  right=2.4cm,
+  top=2.4cm,
+  bottom=2.4cm,
   headheight=15pt
 }
-\onehalfspacing
+\setstretch{1.32}
+\setlength{\parindent}{0.9cm}
+\setlength{\parskip}{4pt}
 \emergencystretch=3em
-\hfuzz=2.0pt
-\hbadness=10000
+\hfuzz=0.5pt
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.90}
+\renewcommand{\textfraction}{0.04}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+
+% Palet dokumen studio: netral cetak (hitam, abu-abu Word, aksen kuningan halus pada sampul/diagram)
+\definecolor{wordHeaderBg}{RGB}{235, 235, 235}
+\definecolor{wordSubBg}{RGB}{246, 246, 246}
+\definecolor{wordBorder}{RGB}{65, 65, 65}
+\definecolor{wordMuted}{RGB}{90, 90, 90}
+\definecolor{coverDark}{RGB}{24, 24, 24}
+\definecolor{coverBrass}{RGB}{138, 108, 52}
+\definecolor{diagFill}{RGB}{244, 244, 242}
+\definecolor{diagKey}{RGB}{236, 230, 218}
+\definecolor{diagDark}{RGB}{44, 44, 44}
+
+% Gaya tabel standar Microsoft Word: grid penuh tipis, header abu-abu muda, rata rapi
+\arrayrulecolor{wordBorder}
+\setlength{\arrayrulewidth}{0.5pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.22}
+
+% Caption standar: Tabel di atas, Gambar di bawah
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=5pt
+}
+\captionsetup[figure]{
+  justification=centering,
+  singlelinecheck=true
+}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\contentsname}{Daftar Isi}
+\renewcommand{\listtablename}{Daftar Tabel}
+\renewcommand{\listfigurename}{Daftar Gambar}
+
+% Pengaturan Daftar Isi, Daftar Tabel, dan Daftar Gambar yang padat
+\setlength{\cftbeforetoctitleskip}{-16pt}
+\setlength{\cftaftertoctitleskip}{8pt}
+\renewcommand{\cfttoctitlefont}{\normalfont\Large\bfseries}
+\setlength{\cftbeforelottitleskip}{-16pt}
+\setlength{\cftafterlottitleskip}{6pt}
+\renewcommand{\cftlottitlefont}{\normalfont\large\bfseries}
+\setlength{\cftbeforeloftitleskip}{10pt}
+\setlength{\cftafterloftitleskip}{6pt}
+\renewcommand{\cftloftitlefont}{\normalfont\large\bfseries}
+\setlength{\cftbeforechapskip}{3pt}
+\setlength{\cftbeforesecskip}{0.5pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\setlength{\cftbeforetabskip}{1pt}
+\setlength{\cftbeforefigskip}{1pt}
+\renewcommand{\cfttabpresnum}{Tabel }
+\renewcommand{\cftfigpresnum}{Gambar }
+\setlength{\cfttabnumwidth}{5.2em}
+\setlength{\cftfignumwidth}{5.6em}
 
 %======================================================================
-% SKEMA WARNA ANGGOTA KELOMPOK (COLOR-CODING)
-%======================================================================
-% 1. Pralambang Bhayangkara Yhudanto (Ketua Kelompok & Audio Lead) - Ungu Amethyst
-\definecolor{colorLambang}{RGB}{108, 52, 131}
-\definecolor{bgLambang}{RGB}{244, 236, 247}
-
-% 2. Hafidz Rizqullah Prasetya (Lead Systems Programmer) - Biru Safir
-\definecolor{colorHafidz}{RGB}{27, 79, 114}
-\definecolor{bgHafidz}{RGB}{235, 245, 251}
-
-% 3. Alfiz Desta Ariant Permana (Lead Narrative Designer) - Hijau Zamrud
-\definecolor{colorAlfiz}{RGB}{25, 111, 61}
-\definecolor{bgAlfiz}{RGB}{234, 250, 234}
-
-% 4. Danny Setiawan (Lead Technical Artist) - Merah Marun
-\definecolor{colorDanny}{RGB}{146, 43, 33}
-\definecolor{bgDanny}{RGB}{253, 237, 236}
-
-% Warna Aksen Netral
-\definecolor{neutralDark}{RGB}{33, 37, 41}
-\definecolor{neutralLight}{RGB}{248, 249, 250}
-\definecolor{neutralBorder}{RGB}{206, 212, 218}
-
-%======================================================================
-% BADGE & KOTAK KONTRIBUSI KELOMPOK
-%======================================================================
-\newcommand{\badgeLambang}{%
-  \colorbox{colorLambang}{\textcolor{white}{\sffamily\bfseries\scriptsize\space\faCrown\space LAMBANG -- Ketua Kelompok \& Audio\space}}%
-}
-\newcommand{\badgeHafidz}{%
-  \colorbox{colorHafidz}{\textcolor{white}{\sffamily\bfseries\scriptsize\space\faCode\space HAFIDZ -- Lead Systems Programmer\space}}%
-}
-\newcommand{\badgeAlfiz}{%
-  \colorbox{colorAlfiz}{\textcolor{white}{\sffamily\bfseries\scriptsize\space\faBookOpen\space ALFIZ -- Lead Narrative Designer\space}}%
-}
-\newcommand{\badgeDanny}{%
-  \colorbox{colorDanny}{\textcolor{white}{\sffamily\bfseries\scriptsize\space\faPalette\space DANNY -- Lead Technical Artist\space}}%
-}
-
-\newcommand{\teamBadges}[1]{%
-  \par\vspace{0.15cm}\noindent#1\par\vspace{0.2cm}%
-}
-
-% Kotak Kontribusi Khusus (5 Kotak Per Anggota = 20 Kotak Seimbang ~25% Masing-Masing)
-\newtcolorbox{boxLambang}[1][]{
-  enhanced, breakable,
-  colback=bgLambang, colframe=colorLambang,
-  coltitle=white, fonttitle=\sffamily\bfseries\small,
-  title={\faCrown\space Fokus Manajemen Proyek, Scope \& Audio Spasial (Pralambang Bhayangkara Yhudanto)},
-  leftrule=3.5pt, rightrule=0.6pt, toprule=0.6pt, bottomrule=0.6pt,
-  arc=2pt, boxsep=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt, #1
-}
-
-\newtcolorbox{boxHafidz}[1][]{
-  enhanced, breakable,
-  colback=bgHafidz, colframe=colorHafidz,
-  coltitle=white, fonttitle=\sffamily\bfseries\small,
-  title={\faCode\space Fokus Pemrograman Sistem \& Logika Interaksi (Hafidz Rizqullah Prasetya)},
-  leftrule=3.5pt, rightrule=0.6pt, toprule=0.6pt, bottomrule=0.6pt,
-  arc=2pt, boxsep=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt, #1
-}
-
-\newtcolorbox{boxAlfiz}[1][]{
-  enhanced, breakable,
-  colback=bgAlfiz, colframe=colorAlfiz,
-  coltitle=white, fonttitle=\sffamily\bfseries\small,
-  title={\faBookOpen\space Fokus Narasi, Lore \& Worldbuilding (Alfiz Desta Ariant Permana)},
-  leftrule=3.5pt, rightrule=0.6pt, toprule=0.6pt, bottomrule=0.6pt,
-  arc=2pt, boxsep=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt, #1
-}
-
-\newtcolorbox{boxDanny}[1][]{
-  enhanced, breakable,
-  colback=bgDanny, colframe=colorDanny,
-  coltitle=white, fonttitle=\sffamily\bfseries\small,
-  title={\faPalette\space Fokus Desain Visual, Aset 3D/2D \& Animasi (Danny Setiawan)},
-  leftrule=3.5pt, rightrule=0.6pt, toprule=0.6pt, bottomrule=0.6pt,
-  arc=2pt, boxsep=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt, #1
-}
-
-%======================================================================
-% FORMAT JUDUL BAB & SEKSI
+% FORMAT JUDUL BAB DAN SUBBAB
 %======================================================================
 \titleformat{\chapter}[display]
-  {\normalfont\sffamily\huge\bfseries\color{neutralDark}}
-  {\filleft\Huge\color{gray!60}BAB \thechapter}
-  {1ex}
-  {\titlerule[1.5pt]\vspace{1.5ex}}
-  [\vspace{1ex}\titlerule]
+  {\normalfont\Large\bfseries\centering}
+  {BAB \thechapter}
+  {2pt}
+  {\Large\bfseries}
+\titlespacing*{\chapter}{0pt}{-22pt}{10pt}
 
 \titleformat{\section}
-  {\normalfont\sffamily\Large\bfseries\color{neutralDark}}
-  {\thesection}{1em}{}[\vspace{0.2ex}\titlerule]
+  {\normalfont\large\bfseries}
+  {\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
 
 \titleformat{\subsection}
-  {\normalfont\sffamily\large\bfseries\color{neutralDark}}
-  {\thesubsection}{1em}{}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsection}{0.7em}{}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
 
 \titleformat{\subsubsection}
-  {\normalfont\sffamily\normalsize\bfseries\color{neutralDark}}
-  {\thesubsubsection}{1em}{}
+  {\normalfont\normalsize\bfseries\itshape}
+  {\thesubsubsection}{0.7em}{}
+\titlespacing*{\subsubsection}{0pt}{5pt}{2pt}
 
-\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
-\titlespacing*{\section}{0pt}{14pt}{6pt}
-\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\setlist[itemize]{topsep=3pt,itemsep=1.5pt,parsep=0pt,leftmargin=1.2cm}
+\setlist[enumerate]{topsep=3pt,itemsep=1.5pt,parsep=0pt,leftmargin=1.2cm}
+
+% Bingkai tipis untuk tangkapan layar gim
+\setlength{\fboxsep}{0pt}
+\setlength{\fboxrule}{0.5pt}
 
 %======================================================================
-% HEADER & FOOTER
+% HEADER DAN FOOTER FORMAL
 %======================================================================
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\sffamily\textcolor{gray!80}{GRIYA SUNYATA: The Haunting Room Escape}}
-\fancyhead[R]{\small\sffamily\textcolor{gray!80}{Game Design Document -- UTS PPG}}
-\fancyfoot[L]{\scriptsize\sffamily\textcolor{gray!70}{Kelompok 4 TRPL: Lambang (Ketua), Hafidz, Alfiz, Danny}}
-\fancyfoot[R]{\thepage}
+\fancyhead[L]{\small\textcolor{wordMuted}{Griya Sunyata: The Haunting Room Escape}}
+\fancyhead[R]{\small\textcolor{wordMuted}{Game Design Document (v1.2.0)}}
+\fancyfoot[L]{\small\textcolor{wordMuted}{Kelompok 1, Kelas PL5A1, TRPL Sekolah Vokasi UGM}}
+\fancyfoot[R]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
 
 \fancypagestyle{plain}{
   \fancyhf{}
-  \fancyfoot[L]{\scriptsize\sffamily\textcolor{gray!70}{Kelompok 4 TRPL: Lambang (Ketua), Hafidz, Alfiz, Danny}}
-  \fancyfoot[R]{\thepage}
+  \fancyfoot[L]{\small\textcolor{wordMuted}{Kelompok 1, Kelas PL5A1, TRPL Sekolah Vokasi UGM}}
+  \fancyfoot[R]{\small\thepage}
   \renewcommand{\headrulewidth}{0pt}
   \renewcommand{\footrulewidth}{0.4pt}
 }
 
 %======================================================================
-% HYPERREF SETUP
+% METADATA PDF
 %======================================================================
 \hypersetup{
   colorlinks=true,
-  linkcolor=colorHafidz,
-  citecolor=colorAlfiz,
-  urlcolor=colorLambang,
-  pdfauthor={Pralambang Bhayangkara Yhudanto (Ketua), Hafidz Rizqullah Prasetya, Alfiz Desta Ariant Permana, Danny Setiawan},
-  pdftitle={Griya Sunyata: The Haunting Room Escape -- Game Design Document},
-  pdfsubject={Tugas Ujian Tengah Semester Praktikum Pengembangan Game},
-  pdfkeywords={Game Design Document, Unreal Engine 5, Escape Room, Horror, Puzzle},
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  pdfauthor={Pralambang Bhayangkara Yhudanto, Hafidz Rizqullah Prasetya, Alfiz Desta Ariant Permana, Danny Setiawan},
+  pdftitle={Griya Sunyata: The Haunting Room Escape - Game Design Document},
+  pdfsubject={Game Design Document Praktikum Pengembangan Game SVPL261504},
+  pdfkeywords={Game Design Document, Unreal Engine 5.8, Escape Room, Horror, Puzzle},
   pdfpagemode=UseOutlines
 }
 
@@ -200,112 +190,179 @@
 \begin{document}
 
 %----------------------------------------------------------------------
-% HALAMAN JUDUL RESMI (COVER)
+% HALAMAN SAMPUL (DESAIN GDD PROFESIONAL + LOGO RESMI LAPORAN UGM)
 %----------------------------------------------------------------------
 \begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  % Garis bingkai arsitektural tipis mengelilingi halaman sampul
+  \draw[coverDark, line width=1.1pt]
+    ($(current page.north west)+(1.4cm,-1.25cm)$) rectangle
+    ($(current page.south east)+(-1.4cm,1.25cm)$);
+  \draw[coverBrass, line width=0.5pt]
+    ($(current page.north west)+(1.55cm,-1.4cm)$) rectangle
+    ($(current page.south east)+(-1.55cm,1.4cm)$);
+  % Bilah atas gelap tipis untuk metadata dokumen
+  \fill[coverDark]
+    ($(current page.north west)+(1.55cm,-1.4cm)$) rectangle
+    ($(current page.north east)+(-1.55cm,-2.15cm)$);
+  \node[anchor=west, text=white, font=\footnotesize\bfseries]
+    at ($(current page.north west)+(1.95cm,-1.775cm)$)
+    {GAME DESIGN DOCUMENT \quad|\quad SVPL261504};
+  \node[anchor=east, text=white, font=\footnotesize]
+    at ($(current page.north east)+(-1.95cm,-1.775cm)$)
+    {REVISI 1.2.0 \quad|\quad UNREAL ENGINE 5.8};
+\end{tikzpicture}
+
+\vspace*{0.28cm}
+
+% Blok Institusi dan Logo UGM
 \begin{center}
-  \vspace*{0.2cm}
-  
-  \includegraphics[width=3.0cm]{images/UGM.png}\\[0.5cm]
-  
-  {\Large\bfseries\sffamily UNIVERSITAS GADJAH MADA}\\[0.15cm]
-  {\large\sffamily SEKOLAH VOKASI -- DEPARTEMEN TEDI}\\[0.1cm]
-  {\normalsize\sffamily PROGRAM STUDI SARJANA TERAPAN TEKNOLOGI REKAYASA PERANGKAT LUNAK}\\[0.8cm]
-  
-  \rule{\textwidth}{1.5pt}\\[0.4cm]
-  {\huge\bfseries\sffamily GRIYA SUNYATA}\\[0.25cm]
-  {\Large\sffamily\textbf{The Haunting Room Escape}}\\[0.2cm]
-  {\large\textit{Game Design Document (GDD) -- Revisi 1.1.0}}\\[0.3cm]
-  \rule{\textwidth}{1.5pt}\\[0.6cm]
-  
-  {\small\sffamily Disusun untuk Memenuhi Tugas Ujian Tengah Semester (UTS)}\\
-  {\small\sffamily Mata Kuliah: \textbf{Praktikum Pengembangan Game (SVPL261504)}}\\[0.5cm]
-  
-  \textbf{\sffamily Tim Pengembang Kelompok (Kelas PL5A1):}\\[0.25cm]
-  {\small
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.6cm}>{\centering\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}X}
-    \faCrown\space \textbf{Pralambang Bhayangkara Y.} & 24/536223/SV/24414 & \textcolor{colorLambang}{\textbf{Ketua Kelompok / Project Lead}} \\
-    \faCode\space \textbf{Hafidz Rizqullah Prasetya} & 24/535493/SV/24243 & \textcolor{colorHafidz}{\textbf{Lead Systems Programmer}} \\
-    \faBookOpen\space \textbf{Alfiz Desta Ariant Permana} & 24/543220/SV/25173 & \textcolor{colorAlfiz}{\textbf{Lead Narrative Designer}} \\
-    \faPalette\space \textbf{Danny Setiawan} & 24/541304/SV/24894 & \textcolor{colorDanny}{\textbf{Lead Technical Artist}} \\
+  \includegraphics[width=2.45cm]{images/UGM.png}\\[0.2cm]
+  {\large\bfseries UNIVERSITAS GADJAH MADA}\\[0.04cm]
+  {\normalsize\bfseries SEKOLAH VOKASI}\\[0.03cm]
+  {\small DEPARTEMEN TEKNIK ELEKTRO DAN INFORMATIKA (TEDI) \textbullet{} PROGRAM STUDI TRPL}\\[0.32cm]
+
+  % Judul Utama Gim dengan Garis Kuningan
+  {\color{coverBrass}\rule{13.0cm}{0.9pt}}\\[0.22cm]
+  {\fontsize{25}{28}\selectfont\bfseries GRIYA SUNYATA}\\[0.1cm]
+  {\Large\itshape The Haunting Room Escape}\\[0.12cm]
+  {\footnotesize\textcolor{wordMuted}{DOKUMEN PERANCANGAN GIM LENGKAP (SISTEM, NARASI, TATA RUANG, ASET, DAN JADWAL)}}\\[0.18cm]
+  {\color{coverBrass}\rule{13.0cm}{0.9pt}}\\[0.34cm]
+
+  % Visual Utama Menu Awal (Tangkapan Asli Unreal Engine 5.8)
+  \begin{tikzpicture}
+    \node[draw=coverDark, line width=1.2pt, inner sep=0pt] (hero)
+      {\includegraphics[width=13.8cm]{images/cover_menu.png}};
+    \fill[coverDark, opacity=0.86]
+      ($(hero.south west)+(0,0)$) rectangle ($(hero.south east)+(0,0.52cm)$);
+    \node[anchor=west, text=white, font=\scriptsize]
+      at ($(hero.south west)+(0.26cm,0.26cm)$)
+      {Tangkapan Layar Menu Utama Griya Sunyata (Unreal Engine 5.8)};
+    \node[anchor=east, text=white, font=\scriptsize\bfseries]
+      at ($(hero.south east)+(-0.26cm,0.26cm)$)
+      {BUILD FINAL};
+  \end{tikzpicture}\\[0.34cm]
+
+  % Strip Spesifikasi Cepat Standar Word
+  {\footnotesize\renewcommand{\arraystretch}{1.14}
+  \begin{tabularx}{13.8cm}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+    \hline
+    \rowcolor{wordHeaderBg}
+    \textbf{Genre} & \textbf{Engine \& Arsitektur} & \textbf{Target Platform} & \textbf{Status Pengujian} \\
+    \hline
+    First-Person Escape Room Horror & Unreal Engine 5.8 (100\% Blueprint) & Windows, Linux, macOS (64-bit) & 80/80 Uji Lulus, 17/17 Kolisi \\
+    \hline
+  \end{tabularx}
+  }\\[0.34cm]
+
+  % Blok Penulis Kelompok 1 (Tabel Standar Word)
+  {\small\bfseries Disusun oleh Kelompok 1 (Kelas PL5A1, Semester Gasal 2026/2027)}\\[0.16cm]
+  {\footnotesize\renewcommand{\arraystretch}{1.14}
+  \begin{tabularx}{13.8cm}{|>{\raggedright\arraybackslash}p{4.8cm}|>{\centering\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}X|}
+    \hline
+    \rowcolor{wordHeaderBg}
+    \textbf{Nama Lengkap} & \textbf{NIM} & \textbf{Peran Tim} \\
+    \hline
+    Pralambang Bhayangkara Yhudanto & 24/536223/SV/24414 & Ketua Kelompok, Project Lead dan Audio \\
+    \hline
+    Hafidz Rizqullah Prasetya & 24/535493/SV/24243 & Lead Systems Programmer \\
+    \hline
+    Alfiz Desta Ariant Permana & 24/543220/SV/25173 & Lead Narrative Designer \\
+    \hline
+    Danny Setiawan & 24/541304/SV/24894 & Lead Technical Artist \\
+    \hline
   \end{tabularx}
   }
-  
+
   \vfill
-  
-  \begin{tcolorbox}[colback=neutralLight,colframe=neutralBorder,arc=3pt,boxsep=2pt,width=0.96\textwidth]
-    \centering\footnotesize\sffamily
-    \textbf{Template Attribution \& Credits:}\\
-    GDD Template Asli Ditulis oleh: \textbf{Benjamin ``HeadClot'' Stanley}\\
-    Special Thanks to: \textbf{Alec Markarian}\\
-    Reformatted by: \textbf{Brandon Fedie}\\
-    Diadaptasi \& Diimplementasikan untuk Proyek UTS Praktikum Pengembangan Game UGM
-  \end{tcolorbox}
-  
-  \vspace{0.3cm}
-  {\small\sffamily\textbf{YOGYAKARTA}}\\
-  {\small\sffamily OKTOBER 2026}
+
+  {\scriptsize\textcolor{wordMuted}{
+  Atribusi Template GDD: ditulis oleh Benjamin "HeadClot" Stanley, ucapan terima kasih kepada Alec Markarian,\\
+  dan diformat ulang oleh Brandon Fedie. Diadaptasi untuk proyek Praktikum Pengembangan Game UGM.
+  }}\\[0.18cm]
+
+  {\small\bfseries YOGYAKARTA \quad\textbullet{}\quad 2026}
 \end{center}
 \end{titlepage}
 
 %----------------------------------------------------------------------
-% HALAMAN LISENSI & MATRIKS PEMBAGIAN TUGAS
+% HALAMAN DEPAN: RIWAYAT REVISI, LISENSI, DAN PEMBAGIAN TUGAS
 %----------------------------------------------------------------------
-\chapter*{Lisensi \& Panduan Pembagian Tugas Kelompok}
-\addcontentsline{toc}{chapter}{Lisensi \& Panduan Pembagian Tugas Kelompok}
+\chapter*{Kontrol Dokumen, Lisensi, dan Pembagian Tugas}
+\addcontentsline{toc}{chapter}{Kontrol Dokumen, Lisensi, dan Pembagian Tugas}
+{\setstretch{1.15}
 
-\section*{Lisensi Dokumen (Template License)}
-\noindent Sesuai ketentuan template asli \textit{Game Design Document} oleh Benjamin ``HeadClot'' Stanley dan Brandon Fedie:
-\begin{quote}
-\textit{``If you use this in any of your games. Give credit in the GDD (this document) to Alec Markarian, Benjamin Stanley, and Brandon Fedie. We did work so you don't have to. Feel free to Modify, redistribute but \textbf{not sell} this document.''}
-\end{quote}
-Dokumen ini disusun sebagai karya orisinal mahasiswa Universitas Gadjah Mada dengan mengacu pada struktur standar industri yang disediakan oleh template tersebut.
+\section*{Riwayat Revisi Dokumen}
+\noindent Dokumen ini mencatat spesifikasi desain, arsitektur teknis, aset, dan jadwal produksi \textit{Griya Sunyata: The Haunting Room Escape} sejak tahap konsep awal hingga build final yang telah diuji menyeluruh.
 
-\vspace{0.5cm}
-\section*{Matriks Pembagian Tugas \& Kode Warna (Color-Coding)}
-\noindent Untuk transparansi kontribusi dan mempermudah evaluasi tugas UTS Praktikum Pengembangan Game, seluruh beban kerja telah dibagi secara adil dan proporsional (\textbf{masing-masing anggota memiliki porsi kontribusi berimbang $\approx$25\%}):
-
-\vspace{0.3cm}
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\small
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{2.6cm}}
-\toprule
-\textbf{Anggota Tim} & \textbf{Peran \& Jabatan} & \textbf{Tanggung Jawab Bagian GDD} & \textbf{Kode Warna} \\
-\midrule
-\textbf{Pralambang Bhayangkara Y.}\newline \footnotesize NIM: 24/536223/SV/24414 & 
-\textbf{Ketua Kelompok / Project Lead \& Audio} & 
-Manajemen Proyek, Scope \& Budget, Target Platform, Model Monetisasi, Audio Spasial MetaSounds, QA Testing & 
-\colorbox{colorLambang}{\textcolor{white}{\textbf{Ungu Amethyst}}} \\
-\addlinespace
-\textbf{Hafidz Rizqullah Prasetya}\newline \footnotesize NIM: 24/535493/SV/24243 & 
-\textbf{Lead Systems Programmer} & 
-Mekanik Gameplay Inti, Sistem Interaksi 3D, Arsitektur Blueprint UE5, Logic Puzzles, Game Loop & 
-\colorbox{colorHafidz}{\textcolor{white}{\textbf{Biru Safir}}} \\
-\addlinespace
-\textbf{Alfiz Desta Ariant Permana}\newline \footnotesize NIM: 24/543220/SV/25173 & 
-\textbf{Lead Narrative Designer} & 
-Tema/Setting/Genre, Narasi Prolog-Epilog, Lore Griya Sunyata, Transkrip Dokumen, Influences & 
-\colorbox{colorAlfiz}{\textcolor{white}{\textbf{Hijau Zamrud}}} \\
-\addlinespace
-\textbf{Danny Setiawan}\newline \footnotesize NIM: 24/541304/SV/24894 & 
-\textbf{Lead Technical Artist} & 
-Visual Art Direction, Lighting Lumen, Aset 3D Lingkungan, Tekstur PBR 2D, Animasi Objek Mekanikal & 
-\colorbox{colorDanny}{\textcolor{white}{\textbf{Merah Marun}}} \\
-\bottomrule
+\caption{Riwayat Revisi Game Design Document}
+\label{tab:revision_history}
+\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.3cm}|>{\centering\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Versi} & \textbf{Tanggal} & \textbf{Penyusun} & \textbf{Ringkasan Perubahan} \\
+\hline
+1.0.0 & Oktober 2026 & Kelompok 1 & Draf awal tema rumah Indis, cerita 1988, dan struktur graybox 4 area. \\
+\hline
+1.1.0 & November 2026 & Kelompok 1 & Rincian 28 Blueprint, inventaris 8 slot, radio tabung, dan 3 cabang ending. \\
+\hline
+1.2.0 & Desember 2026 & Kelompok 1 & Sinkronisasi build akhir UE 5.8, diagram alur, denah ruang, balancing, uji 80/80, dan optimasi 301 MB. \\
+\hline
 \end{tabularx}
-\caption{Matriks Alokasi Tanggung Jawab Anggota Kelompok (Porsi Kerja Seimbang $\sim$25\% Per Anggota)}
 \end{table}
 
-\noindent Setiap bab dan modul di dalam dokumen ini memuat label badge warna penanggung jawab dan kotak analisis terperinci yang mencerminkan pengerjaan langsung oleh masing-masing anggota (5 kotak analisis per anggota kelompok).
+\section*{Lisensi Template dan Atribusi Aset Pihak Ketiga}
+\noindent Struktur dokumen ini mengacu pada template \textit{Game Design Document} karya Benjamin "HeadClot" Stanley, Alec Markarian, dan Brandon Fedie dengan lisensi asli: \textit{"If you use this in any of your games. Give credit in the GDD (this document) to Alec Markarian, Benjamin Stanley, and Brandon Fedie. We did work so you don't have to. Feel free to Modify, redistribute but not sell this document."} Seluruh desain, naskah, sistem Blueprint, dan hasil pengujian disusun oleh Kelompok 1 TRPL UGM. Selain aset buatan tim di Blender 5.3 dan Unreal Engine 5.8, gim memakai dua sumber pihak ketiga sesuai lisensinya:
+\begin{itemize}
+  \item Material PBR, tekstur lingkungan, model furnitur, dan langit malam dari Poly Haven (lisensi CC0).
+  \item Model tangan sudut pandang orang pertama "FPS Arms" karya HuskySkullz melalui Sketchfab (lisensi CC BY 4.0).
+\end{itemize}
+
+\section*{Pembagian Tugas Anggota Kelompok 1}
+\noindent Beban kerja dibagi merata kepada keempat anggota dengan porsi 25\% per orang, seperti dirinci pada Tabel~\ref{tab:pembagian_tugas}.
+
+\begin{table}[H]
+\centering
+\caption{Alokasi Tanggung Jawab Anggota Kelompok 1}
+\label{tab:pembagian_tugas}
+\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Anggota dan NIM} & \textbf{Peran} & \textbf{Tanggung Jawab Utama} \\
+\hline
+Pralambang Bhayangkara Yhudanto\newline \scriptsize 24/536223/SV/24414 & Ketua Kelompok, Project Lead dan Audio & Manajemen jadwal 16 minggu, batasan cakupan, target platform, model distribusi, desain suara, musik latar, mixing 4 kanal, dan koordinasi QA. \\
+\hline
+Hafidz Rizqullah Prasetya\newline \scriptsize 24/535493/SV/24243 & Lead Systems Programmer & Arsitektur 28 Blueprint, rantai puzzle logika, inventaris 8 slot, sistem kewarasan, jam tengah malam, autosave checkpoint, dan optimasi performa. \\
+\hline
+Alfiz Desta Ariant Permana\newline \scriptsize 24/543220/SV/25173 & Lead Narrative Designer & Latar keluarga Purbasari (1928-1988), naskah prolog 3 halaman, Surat 1988, Catatan Harian, transkrip siaran radio, dan 3 cabang ending. \\
+\hline
+Danny Setiawan\newline \scriptsize 24/541304/SV/24894 & Lead Technical Artist & Tata ruang rumah Indis 3D, material PBR, pencahayaan senter dan lampu minyak, efek hujan dan petir, animasi tangan serta properti mekanikal. \\
+\hline
+\end{tabularx}
+\end{table}
+}
 
 \clearpage
 
 %----------------------------------------------------------------------
-% DAFTAR ISI
+% DAFTAR ISI (1 HALAMAN PENUH) + DAFTAR TABEL & GAMBAR (1 HALAMAN PENUH)
 %----------------------------------------------------------------------
-\renewcommand{\contentsname}{Daftar Isi}
-\tableofcontents
+{\singlespacing\tableofcontents}
+\clearpage
+
+{\singlespacing
+\begingroup
+\let\clearpage\relax
+\listoftables
+\vspace{0.35cm}
+\listoffigures
+\endgroup
+}
 \clearpage
 
 %======================================================================
@@ -313,502 +370,1062 @@ Visual Art Direction, Lighting Lumen, Aset 3D Lingkungan, Tekstur PBR 2D, Animas
 %======================================================================
 \chapter{Overview}
 
-\section{Theme / Setting / Genre}
-\teamBadges{\badgeAlfiz}
+\section{Theme, Setting, dan Genre}
+\noindent \textit{Griya Sunyata: The Haunting Room Escape} adalah gim teka-teki ruang pelarian bersudut pandang orang pertama (\textit{first-person escape room}) bertema horor psikologis. Cerita berlatar di Griya Sunyata, sebuah rumah bangsawan bergaya arsitektur Indis tahun 1928 di tengah hutan lereng gunung yang terbengkalai sejak Oktober 1988 setelah keluarga Raden Mas Purbasari menghilang secara mendadak.
 
-\begin{boxAlfiz}
-\textbf{Identitas Tema dan Atmosfer Permainan:}
-\begin{itemize}[noitemsep]
-  \item \textbf{Tema Utama:} \textit{Psychological Claustrophobia, Forgotten Colonial Curses, \& Escape Through Intellect}.
-  \item \textbf{Setting:} \textit{Griya Sunyata} --- Rumah bangsawan peninggalan era kolonial Belanda akhir (bergaya arsitektur Indis tahun 1920-an) yang terletak terpencil di perbukitan lereng Gunung Merapi. Terbengkalai sejak tahun 1988 pasca kematian misterius seluruh anggota keluarga Raden Mas Purbasari.
-  \item \textbf{Genre:} \textit{First-Person Mystery Escape Room / Atmospheric Psychological Horror / Puzzle Adventure}.
-  \item \textbf{Nuansa/Tone:} Dingin, lembap, sunyi yang mencekam, suara gemeretak kayu lapuk, hujan lebat yang mengguyur di luar jendela, serta pencahayaan temaram dari celah ventilasi dan lentera minyak.
+Suasana dibangun dari keterasingan di ruang tertutup, papan kayu lapuk, hujan badai di luar jendela berjeruji, dan pencahayaan terbatas dari lampu minyak serta senter. Pemilihan genre \textit{first-person mystery escape room} dan \textit{atmospheric psychological horror} memusatkan permainan pada ketelitian membaca arsip, pengamatan lingkungan, serta pemecahan mekanisme fisik di bawah tekanan waktu dan kewarasan.
+
+\section{Target Audiens dan Profil Pemain}
+\noindent Gim ditujukan bagi pemain PC usia 15 tahun ke atas yang menyukai permainan teka-teki mekanikal, cerita misteri bernuansa lokal Indonesia, serta horor atmosferik tanpa pertarungan senjata api. Profil pemain terbagi menjadi dua segmen utama:
+\begin{itemize}
+  \item Pemain kasual hingga menengah di genre misteri (\textit{puzzle solver}) yang menyukai bacaan arsip, observasi petunjuk berantai, dan durasi bermain padat sekitar 15 sampai 25 menit per sesi.
+  \item Penikmat horor independen Indonesia dan pembuat konten (\textit{streamer}) yang mencari atmosfer rumah kolonial Jawa, kejelasan petunjuk berbahasa Indonesia, serta variasi tiga akhir cerita.
 \end{itemize}
-\end{boxAlfiz}
-
-\noindent Permainan mengusung pendekatan horor atmosferik yang bertumpu pada ketegangan psikologis daripada kejutan murahan (\textit{jump-scares}). Pemain ditempatkan dalam posisi terisolasi penuh, terkunci dalam sebuah paviliun kediaman tua tanpa ingatan jelas mengenai bagaimana mereka tiba di tempat tersebut. Desain lingkungan memadukan ornamen ukiran kayu jati Jawa klasik dengan elemen arsitektur kolonial Eropa tempo dulu, menghadirkan kontras kultural yang kental dan menimbulkan rasa keterasingan yang mencekam.
 
 \section{Core Gameplay Mechanics Brief}
-\teamBadges{\badgeHafidz}
-
-\begin{boxHafidz}
-\textbf{Ringkasan Mekanik Inti Permainan (Core Mechanics):}
-\begin{enumerate}[noitemsep]
-  \item \textbf{Tactile 3D Object Inspection:} Kemampuan mengangkat, memutar $360^\circ$, dan memeriksa benda kecil (buku, bingkai foto, patung kayu, kunci) dari dekat untuk menemukan angka tersembunyi, goresan kode, atau tombol rahasia.
-  \item \textbf{Environmental Logic Puzzles:} Pemecahan puzzle lingkungan berbasis logika yang saling berantai (menemukan kunci fisik, membuka gembok 4 digit, menyetel jarum jam bandul, dan menyeimbangkan sekring listrik).
-  \item \textbf{Physical Key \& Padlock Interaction:} Mekanisme interaksi fisik di mana pemain harus mencocokkan bentuk kunci kuno dengan lubangnya, memutar roda kombinasi pada gembok kuningan, dan membuka brankas baja berbobot berat.
-  \item \textbf{Clue Synthesis \& Journal Log:} Sistem pengumpulan lembaran sobekan buku harian (\textit{diary pages}) dan catatan tulisan tangan yang berfungsi sebagai kunci dekripsi sandi kata/nomor.
+\noindent Permainan bertumpu pada empat mekanik inti yang berjalan saling terkait:
+\begin{enumerate}
+  \item Eksplorasi dan interaksi ruang 3D: pemain berkeliling di empat area (Kamar Tidur, Ruang Kerja, Lorong Gerbang, dan Pekarangan), berlari dengan \texttt{Left Shift}, serta memeriksa benda dengan tombol \texttt{E} disertai animasi tangan kanan.
+  \item Teka-teki logika berantai: setiap petunjuk membuka tahap berikutnya, mulai dari menggeser lis dinding, membuka laci meja, memutar gembok koper 4 dial, membaca coretan UV, memulihkan listrik lewat kotak sekring, menyetel radio tabung, mencocokkan jam bandul, hingga membuka brankas baja.
+  \item Inventaris radial 8 slot dan penggabungan otomatis: pemain menyimpan benda penting pada roda inventaris (\texttt{Tab}) dengan pelambatan waktu global. Mengambil Senter UV saat membawa Baterai AA langsung menggabungkan keduanya menjadi Senter UV aktif.
+  \item Tekanan kewarasan dan batas waktu tengah malam: jam permainan berjalan dari pukul 23:30 menuju 00:00 selama 1.200 detik waktu nyata. Kegelapan dan kemunculan sosok Kuntilanak menguras kewarasan hingga memicu distorsi visual serta akhir cerita kalah.
 \end{enumerate}
-\end{boxHafidz}
 
-\section{Targeted Platforms}
-\teamBadges{\badgeLambang}
+\section{Targeted Platforms dan Spesifikasi Perangkat}
+\noindent Target utama pengembangan adalah PC desktop 64-bit (Windows 10/11, Linux x86\_64 berbasis Vulkan, dan macOS 14 ke atas dengan Metal) memakai kendali keyboard dan mouse (dengan pemetaan cadangan untuk gamepad). Empat preset grafis disediakan di menu Pengaturan dan dikalibrasi otomatis pada peluncuran pertama agar laptop dengan grafis terintegrasi tetap mencapai di atas 60 FPS pada resolusi $1920\times 1080$.
 
-\begin{boxLambang}
-\textbf{Platform Sasaran \& Target Performa Teknis:}
-\begin{itemize}[noitemsep]
-  \item \textbf{Platform Utama:} \textbf{PC (Windows 10/11 64-bit)} via Steam dan Epic Games Store.
-  \item \textbf{Skema Kontrol:} Keyboard + Mouse (dioptimalkan untuk ketelitian interaksi drag-and-drop inspeksi 3D dan pemutaran dial gembok).
-  \item \textbf{Target Teknis:} Resolusi $1920\times 1080$ @ 60 FPS pada spesifikasi minimum GPU NVIDIA GTX 1060 / AMD RX 580; mendukung DirectX 12 dan fitur Unreal Engine 5 Lumen/Virtual Shadow Maps pada kartu grafis kelas menengah (RTX 3060 ke atas).
-  \item \textbf{Rencana Ekspansi (Post-Launch):} Porting ke macOS dan konsol generasi terbaru (PlayStation 5 \& Xbox Series X/S) serta potensi adaptasi versi VR (PC VR / Meta Quest via Unreal OpenXR).
-\end{itemize}
-\end{boxLambang}
+\begin{table}[H]
+\centering
+\caption{Spesifikasi Perangkat Keras Target dan Preset Grafis Adaptif}
+\label{tab:specs_platforms}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Profil / Tingkat} & \textbf{Konfigurasi Render} & \textbf{Target Perangkat Keras} \\
+\hline
+Rendah (Minimum) & Non-Lumen, bayangan senter aktif, TAA, resolusi render 68\% & CPU 4-core, RAM 8 GB, iGPU Radeon Vega 7 / Intel Iris Xe, Vulkan/DX12 (terukur 68-71 FPS pada 1080p). \\
+\hline
+Sedang & Lumen ringan, pencahayaan dinamis menengah, TAA, render 75\% & CPU 6-core, RAM 12 GB, GPU GTX 1650 / RX 580 atau setara (VRAM 4 GB). \\
+\hline
+Tinggi (Rekomendasi) & Lumen penuh dengan pantulan ruang, TSR, resolusi render 85\% & CPU 6-core, RAM 16 GB, GPU RTX 3060 / RX 6600 (VRAM 8 GB). \\
+\hline
+Ultra & Kualitas maksimal, Lumen penuh, TSR, resolusi render 100\% & CPU 8-core, RAM 16 GB+, GPU RTX 4070 / RX 7800 XT ke atas. \\
+\hline
+\end{tabularx}
+\end{table}
 
 \section{Monetization Model (Brief)}
-\teamBadges{\badgeLambang}
-
-\begin{boxLambang}
-\textbf{Model Bisnis \& Monetisasi:}
-\begin{itemize}[noitemsep]
-  \item \textbf{Model Utama:} \textbf{Premium Pay-to-Play (Buy-to-Play)} satu kali pembelian tanpa transaksi mikro (\textit{Zero Microtransactions}), bebas iklan, dan fokus murni pada integritas pengalaman escape room naratif.
-  \item \textbf{Strategi Rilis:} 
-    \begin{itemize}
-      \item \textbf{Demo Gratis (Prologue):} Rilis gratis di Steam / Itch.io yang memuat ruangan pembuka (Kamar Tidur Utama) untuk membangun basis pemain dan mengumpulkan \textit{wishlist}.
-      \item \textbf{Base Game Full Release:} Dibanderol pada kisaran harga Rp~65.000,-- (wilayah regional Indonesia) dan \$8.99 USD (pasar global).
-      \item \textbf{Digital Deluxe Edition / Supporter Pack:} Bundel tambahan berisi Original Soundtrack (OST FLAC) bernuansa gamelan mistis dan digital Artbook PDF.
-    \end{itemize}
-\end{itemize}
-\end{boxLambang}
+\noindent Apabila dilanjutkan ke distribusi komersial setelah tahap akademik, model yang dipilih adalah \textit{buy-to-play} sekali bayar tanpa transaksi mikro dan tanpa iklan. Rilis dilakukan dalam dua tahap: versi demo gratis berisi keseluruhan babak Kamar Tidur di Steam dan Itch.io, diikuti versi penuh dengan estimasi harga Rp65.000 untuk Indonesia atau USD 8,99 untuk pasar global. Paket tambahan opsional berupa \textit{Supporter Pack} dapat memuat rekaman musik latar serta buku konsep digital.
 
 \section{Project Scope}
-\teamBadges{\badgeLambang}
+\noindent Proyek dikerjakan selama 16 minggu pada Semester Gasal 2026/2027 oleh empat mahasiswa dengan komitmen kerja rata-rata 18 jam per minggu per anggota. Seluruh perangkat lunak produksi memanfaatkan lisensi bebas royalti dan sumber terbuka sehingga biaya minimum tahap akademik adalah Rp0.
 
-\begin{boxLambang}
-\textbf{Cakupan Proyek, Skala Waktu \& Estimasi Biaya:}
-\begin{itemize}
-  \item \textbf{Waktu Pengerjaan:} 16 Minggu (1 Semester Akademik Gasal 2026/2027) terbagi ke dalam 4 Milestone utama.
-  \item \textbf{Ukuran Tim Inti (Core Team):} 4 Pengembang Mahasiswa TRPL UGM dengan alokasi peran multidisiplin berimbang (masing-masing 25\%).
-\end{itemize}
-\end{boxLambang}
-
-\noindent Rincian tim inti dan alokasi peran diperlihatkan pada Tabel~\ref{tab:core_team}.
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\small
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}Xl}
-\toprule
-\textbf{Nama Anggota Tim} & \textbf{Peran Teknis} & \textbf{Tugas Utama} & \textbf{Alokasi Jam/Minggu} \\
-\midrule
-\textbf{Pralambang Bhayangkara} & Ketua Kelompok / PM & Manajemen Proyek, Scope, MetaSounds SFX & 18 Jam / Minggu \\
-\textbf{Hafidz Rizqullah P.} & Lead Systems Programmer & Blueprint Gameplay, Puzzle Logic, Interaksi 3D & 18 Jam / Minggu \\
-\textbf{Alfiz Desta Ariant P.} & Lead Narrative Designer & Penulisan Naskah, Lore Dokumen, Puzzle Narrative & 18 Jam / Minggu \\
-\textbf{Danny Setiawan} & Lead Technical Artist & Pemodelan Aset 3D, Texturing PBR, Lighting Lumen & 18 Jam / Minggu \\
-\bottomrule
-\end{tabularx}
-\caption{Daftar Tim Inti dan Pembagian Beban Kerja Berimbang}
+\caption{Alokasi Waktu dan Perangkat Kerja Tim Inti}
 \label{tab:core_team}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{2.3cm}|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Nama Anggota} & \textbf{Peran Teknis} & \textbf{Cakupan Kerja} & \textbf{Alokasi} \\
+\hline
+Pralambang Bhayangkara Y. & Project Lead dan Audio & Manajemen jadwal, audio ambien, SFX, musik, QA & 18 jam/minggu \\
+\hline
+Hafidz Rizqullah Prasetya & Lead Systems Programmer & Blueprint sistem, puzzle, inventaris, save/load & 18 jam/minggu \\
+\hline
+Alfiz Desta Ariant Permana & Lead Narrative Designer & Naskah, lore arsip 1988, petunjuk, 3 ending & 18 jam/minggu \\
+\hline
+Danny Setiawan & Lead Technical Artist & Model 3D rumah Indis, material PBR, cahaya, animasi & 18 jam/minggu \\
+\hline
+\end{tabularx}
 \end{table}
 
-\subsection*{Estimasi Biaya Lisensi \& Pengembangan (Budget Breakdown)}
-\teamBadges{\badgeLambang}
-\begin{itemize}
-  \item \textbf{Software Engine:} Unreal Engine 5.8 (Lisensi bebas royalti untuk pendapatan di bawah \$1.000.000 USD).
-  \item \textbf{Digital Content Creation (DCC):} Blender 5.3 (Open Source / Gratis), Krita / GIMP / Inkscape (Gratis).
-  \item \textbf{Audio Workstation:} Reaper DAW (Lisensi evaluasi/diskon edukasi: \$60 USD $\approx$ Rp~950.000,--).
-  \item \textbf{Steam Direct Publishing Fee:} \$100 USD $\approx$ Rp~1.580.000,--.
-  \item \textbf{Total Biaya Operasional Minimum:} $\approx$ Rp~2.530.000,-- (Didanai mandiri sebagai proyek riset/UTS mahasiswa).
-\end{itemize}
+\begin{table}[H]
+\centering
+\caption{Estimasi Biaya Perangkat Lunak dan Publikasi}
+\label{tab:budget}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.5cm}|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Komponen} & \textbf{Perangkat / Kebutuhan} & \textbf{Estimasi Biaya} \\
+\hline
+Game Engine & Unreal Engine 5.8 (bebas royalti di bawah USD 1.000.000) & Rp0 \\
+\hline
+Pemodelan 3D dan 2D & Blender 5.3, Krita, GIMP (lisensi sumber terbuka) & Rp0 \\
+\hline
+Pengolahan Audio & Perangkat lunak DAW dan alat pemrosesan lokal (FFmpeg) & Rp0 sampai Rp950.000 \\
+\hline
+Biaya Publikasi Opsional & Steam Direct Publishing Fee (USD 100, jika dirilis komersial) & Rp1.580.000 \\
+\hline
+\textbf{Total Kebutuhan Minimum} & \textbf{Untuk tahap praktikum akademik tanpa rilis komersial} & \textbf{Rp0 (mandiri)} \\
+\hline
+\end{tabularx}
+\end{table}
 
-\section{Influences (Brief)}
-\teamBadges{\badgeAlfiz}
+\section{Influences dan Perbandingan Kompetitif}
+\noindent Empat gim menjadi acuan desain utama bagi Griya Sunyata. Tabel~\ref{tab:influences} memetakan elemen yang diadaptasi beserta pembeda yang diterapkan pada proyek ini.
 
-\begin{boxAlfiz}
-\textbf{Empat Karya Pengaruh Utama (Key Influences):}
-\begin{enumerate}
-  \item \textbf{The Room Series (Fireproof Games) -- Medium: Video Game}\newline
-  Memberikan pengaruh terbesar pada aspek kedalaman inspeksi objek 3D fisik yang taktil, kotak puzzle mekanikal berlapis, serta sensasi membuka kompartemen tersembunyi yang presisi.
-  \item \textbf{Resident Evil 7: Biohazard (Capcom) -- Medium: Video Game}\newline
-  Menginspirasi nuansa kotor, lembap, dan claustrophobic di dalam hunian tua yang rusak, perancangan puzzle patung/bayangan, serta manipulasi inventaris kunci bertema ornamen.
-  \item \textbf{DreadOut (Digital Happiness) -- Medium: Video Game}\newline
-  Memberikan rujukan kultural autentik mengenai mitologi dan suasana angker lokal Indonesia, penempatan ornamen keris, lukisan kuno ningrat Jawa, dan atmosfer mistis Nusantara.
-  \item \textbf{P.T. / Silent Hills (Kojima Productions) -- Medium: Video Game Teaser}\newline
-  Menginspirasi penggunaan koridor sempit dengan audio spasial yang menipu indra pendengaran, perubahan kondisi lingkungan secara halus, dan ketegangan psikologis tanpa ketergantungan pada senjata api.
-\end{enumerate}
-\end{boxAlfiz}
+\begin{table}[H]
+\centering
+\caption{Matriks Acuan Desain dan Perbandingan Kompetitif}
+\label{tab:influences}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Judul Acuan} & \textbf{Elemen yang Diadaptasi} & \textbf{Adaptasi di Griya Sunyata} \\
+\hline
+\textit{The Room}\newline \footnotesize (Fireproof Games) & Rasa mekanis saat memutar dial kombinasi dan menemukan celah tersembunyi di balik furnitur. & Diterapkan pada koper 4 dial, jam bandul 4 dial, serta lis dinding geser langsung di ruang 3D tanpa layar pop-up terpisah. \\
+\hline
+\textit{Resident Evil 7}\newline \footnotesize (Capcom) & Atmosfer rumah tua lembap dengan kunci dan item yang menghubungkan antar ruangan. & Diarahkan penuh ke teka-teki dan manajemen senter tanpa mekanik pertempuran senjata api. \\
+\hline
+\textit{DreadOut}\newline \footnotesize (Digital Happiness) & Konteks horor lokal Indonesia, arsitektur klasik Jawa, lukisan keluarga, dan sosok Kuntilanak. & Dipadukan dengan arsitektur rumah Indis 1928, arsip tahun 1988, serta narasi penuh bahasa Indonesia. \\
+\hline
+\textit{P.T.}\newline \footnotesize (Kojima Productions) & Lorong sempit, isyarat suara spasial, dan ketegangan psikologis pada ruang terbatas. & Diterapkan pada lorong batu bata 10 meter dan kemunculan Kuntilanak berbasis 12 titik ruang. \\
+\hline
+\end{tabularx}
+\end{table}
 
 \section{The Elevator Pitch}
-\teamBadges{\badgeAlfiz}
-
-\begin{boxAlfiz}
-\textbf{Pitch Eksekutif \& Visi Naratif Permainan:}
 \begin{quote}
-``Terbangun dalam kondisi terkunci di dalam sebuah paviliun rumah kolonial tua yang sarat aura kutukan kelam, pemain harus menggunakan ketajaman akal untuk memeriksa benda-benda antik, memecahkan teka-teki sandi berlapis, dan membuka rangkaian gembok kuno demi meloloskan diri sebelum entitas penunggu rumah merenggut kewarasannya.''
+"Terkunci sendirian di dalam Griya Sunyata, sebuah rumah Indis tua yang ditinggalkan sejak 1988, kamu hanya berbekal sebuah senter untuk membaca arsip keluarga Purbasari, memecahkan rangkaian gembok dan mesin tua, serta membuka gerbang keluar sebelum lonceng tengah malam berdentang atau gelap menelan kewarasanmu."
 \end{quote}
-\end{boxAlfiz}
 
-\section{Project Description (Brief)}
-\teamBadges{\badgeAlfiz}
+\section{Project Description (Brief dan Detailed)}
+\noindent \textit{Griya Sunyata: The Haunting Room Escape} adalah gim petualangan teka-teki ruang pelarian bersudut pandang orang pertama yang dibangun sepenuhnya dengan Blueprint di Unreal Engine 5.8. Pemain berperan sebagai pencatat arsip tanpa senjata yang terbangun pukul 23:30 di kamar tidur utama sebuah rumah Indis di tengah hutan yang diguyur hujan.
 
-\noindent \textit{Griya Sunyata: The Haunting Room Escape} adalah permainan petualangan teka-teki ruang meloloskan diri (\textit{room escape puzzle}) bersudut pandang orang pertama (\textit{first-person}) yang dirancang dengan mesin grafis Unreal Engine 5. Pemain mengendalikan seorang protagonis tanpa senjata yang terjebak di dalam sebuah rumah tua bergaya arsitektur Indis yang sarat misteri. Pintu utama keluar dirantai rapat dengan kunci gembok bertingkat, panel brankas berkode angka, dan pengaman mekanik kuno.
+Saat permainan dimulai, lampu minyak menyala tanpa diketahui siapa yang menyalakannya dan pintu kamar terkunci dari luar. Pemain bebas memeriksa sudut ruangan dengan senter, tetapi berada dalam gelap atau mengabaikan kehadiran sosok bayangan akan menguras kewarasan sedikit demi sedikit. Setiap teka-teki terhubung langsung dengan barang peninggalan keluarga Purbasari: surat 15 Oktober 1988, catatan harian, coretan cat fosfor UV, sekring listrik, radio tabung, jam bandul, dan brankas dinding.
 
-\noindent Untuk keluar, pemain harus menjelajahi sudut-sudut ruangan, menyalakan kembali sistem kelistrikan yang padam, mengumpulkan robekan catatan harian sang pemilik rumah terdahulu, memutar roda jam bandul ke waktu tertentu, serta memecahkan sandi huruf Jawa kuno dan angka rahasia. Permainan menantang ketelitian observasi pemain terhadap detail lingkungan sambil menguji ketahanan mental menghadapi suasana rumah yang semakin larut semakin mencekam.
+Secara makro, progres bergerak berurutan dari Kamar Tidur ke Ruang Kerja, Lorong Gerbang, lalu Pekarangan, tetapi eksplorasi di dalam tiap ruangan bersifat bebas. Seluruh objek terkunci memvalidasi prasyaratnya sendiri dan memberi pesan umpan balik bila pemain mencoba membuka sebelum waktunya. Dua titik \textit{autosave checkpoint} dipasang di awal Ruang Kerja dan awal Lorong agar kegagalan akibat kewarasan habis atau batas waktu 00:00 tidak memaksa pemain mengulang dari awal.
 
-\section{Project Description (Detailed)}
-\teamBadges{\badgeAlfiz}
+\section{Pilar Desain Utama (Design Pillars)}
+\noindent Setiap keputusan mekanik, visual, dan audio selama 16 minggu pengembangan dievaluasi terhadap tiga pilar desain inti pada Tabel~\ref{tab:pillars} agar arah proyek tetap konsisten.
 
-\noindent Dalam \textit{Griya Sunyata}, atmosfer menjadi pilar utama pembangun rasa gentar. Rumah kolonial yang menjadi latar permainan bukan sekadar wadah ruang fisik pasif, melainkan sebuah entitas bersejarah yang seakan ``hidup'' dan menyimpan kenangan pahit masa lampau. Lantai kayu jati yang berderit saat diinjak, tirai renda yang bergoyang diterpa angin dingin dari kaca jendela yang retak, serta bayangan lilin yang berdansa menciptakan ilusi kehadiran pihak lain di belakang pemain.
-
-\noindent Permainan ini menolak konvensi game horor modern yang memaksa pemain bersembunyi di dalam lemari atau melarikan diri dari monster yang mengejar secara konstan. Sebaliknya, ketakutan dibangun secara psikologis: pemain sadar bahwa mereka terjebak, waktu terus berjalan, petir di luar meredupkan lampu pijar, dan satu-satunya jalan keluar adalah berdiri diam menghadapi teka-teki rumit di depan mata sambil menahan getaran rasa cemas.
-
-\noindent Setiap teka-teki dirancang memiliki landasan logis di dalam dunia permainan (\textit{diegetic integration}). Tidak ada puzzle abstrak yang dipaksakan; seluruh teka-teki merupakan bagian dari kebiasaan paranoid sang pemilik rumah terdahulu, Raden Mas Purbasari, seorang ningrat yang mengunci dokumen rahasia dan harta warisannya di balik mekanisme keamanan rumit sebelum keluarganya lenyap secara misterius pada tahun 1988.
-
-\noindent Struktur level dirancang linier secara makro namun eksploratif secara mikro. Pemain bebas memeriksa laci, lemari kaca, dan rak buku dalam urutan apa pun, namun kemajuan ke tahap berikutnya membutuhkan penguraian informasi berurutan. Misalnya, kunci laci meja kerja membuka akses ke jurnal rahasia, yang kemudian memuat teka-teki puisi petunjuk angka untuk membuka brankas dinding, yang di dalamnya tersimpan sekring pengganti untuk menyalakan lampu ruang bawah tanah tempat pintu keluar berada.
-
-\clearpage
-
-%======================================================================
-% BAB 2: WHAT SETS THIS PROJECT APART?
-%======================================================================
-\chapter{What Sets This Project Apart?}
-
-\section{Keunikan dan Diferensiasi Proyek (Unique Selling Points)}
-\teamBadges{\badgeLambang \quad \badgeHafidz \\[0.15cm] \badgeAlfiz \quad \badgeDanny}
-\begin{boxDanny}
-\textbf{Arahan Seni Visual \& Pencahayaan Atmosferik (Technical Art Direction):}
-\begin{itemize}[noitemsep]
-  \item \textbf{Global Illumination Dinamis (Lumen):} Simulasi pencahayaan celah jendela dan nyala lentera minyak bergetar real-time tanpa perlu \textit{baking} lightmap statis.
-  \item \textbf{Mikro-Geometri (Nanite):} Menghadirkan detail ukiran kayu jati dan retakan plester dinding resolusi tinggi hingga jutaan poligon tanpa degradasi performa.
-  \item \textbf{Post-Processing Atmosferik:} Efek volumetrik kabut debu malam hari, pantulan ubin semen basah, dan aberasi kromatik dinamis saat ketegangan psikologis meningkat.
-\end{itemize}
-\end{boxDanny}
-
-\vspace{0.3cm}
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
+\caption{Tiga Pilar Desain Utama Griya Sunyata}
+\label{tab:pillars}
 \small
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
-\toprule
-\textbf{Fitur Unik (USP)} & \textbf{Implementasi Teknis} & \textbf{Dampak Pengalaman Pemain} \\
-\midrule
-\textbf{Tactile 3D Physical Object Inspection} & Render-target viewport interaktif di Unreal Engine 5 dengan rotasi kuaternion mulus. & Pemain merasakan bobot fisik benda; memeriksa setiap ukiran dan nomor serial secara langsung. \\
-\addlinespace
-\textbf{Chained Environmental Puzzle Progression} & Arsitektur \textit{State Machine} dinamis via Blueprint Interfaces antar aktor interaktif. & Tidak ada puzzle terisolasi; keberhasilan satu tantangan membuka rantai misteri berikutnya secara logis. \\
-\addlinespace
-\textbf{Atmospheric Javanese Gothic Setting} & Perpaduan arsitektur Indis-Kolonial dengan motif keraton dan tembang klasik lisan. & Menyajikan sensasi mistis lokal yang otentik dan elegan, berbeda dari horor generik barat. \\
-\addlinespace
-\textbf{Diegetic Auditory Clue System} & Sistem MetaSounds UE5 dengan modulasi pitch dan spasialisasi 3D real-time. & Suara decit per gembok dan klik dial brankas memberikan umpan balik pendengaran nyata bagi solusi puzzle. \\
-\bottomrule
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{5.5cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Pilar Desain} & \textbf{Prinsip Penerapan} & \textbf{Ukuran Keberhasilan} \\
+\hline
+Observasi dan Teka-Teki Fisik & Setiap kode, kunci, dan sakelar terhubung dengan objek nyata di dunia 3D tanpa teka-teki acak di luar konteks ruangan. & Pemain memahami alasan setiap objek terkunci melalui dokumen arsip dan umpan balik interaksi langsung. \\
+\hline
+Tekanan Waktu dan Kewarasan & Senter, kegelapan, sosok Kuntilanak, dan jam 23:30-00:00 menciptakan urgensi konstan tanpa sistem tempur bersenjata. & Pemain terdorong mengelola cahaya dan rute lari secara terukur menuju gerbang keluar. \\
+\hline
+Atmosfer Rumah Indis 1988 & Proporsi ruang kolonial, furnitur kayu tua, hujan tropis, dan narasi bahasa Indonesia menjadi identitas visual serta audio. & Lingkungan terasa utuh dan tetap berjalan stabil di atas 60 FPS pada laptop grafis terintegrasi. \\
+\hline
 \end{tabularx}
-\caption{Matriks Fitur Diferensiasi Proyek Griya Sunyata}
 \end{table}
 
-\section{Core Gameplay Mechanics (Detailed)}
-\teamBadges{\badgeHafidz}
-
-\begin{boxHafidz}
-\textbf{Rincian Empat Mekanik Utama Permainan:}
-Berikut merupakan perancangan teknis empat pilar mekanik gameplay inti yang dibangun menggunakan arsitektur Unreal Engine 5.8 Blueprint.
-\end{boxHafidz}
-
-\subsection{Mekanik \#1: Sistem Inspeksi Objek Fisik 3D (3D Inspection Mode)}
-\teamBadges{\badgeHafidz}
-\begin{itemize}
-  \item \textbf{Deskripsi:} Ketika pemain mendekati objek tertentu (seperti kotak kayu berukir, patung tembaga, botol obat tua, atau kunci kuno) dan menekan tombol interaksi [\texttt{E}], kamera berpindah secara halus dari sudut pandang karakter utama ke mode inspeksi fokus dekat. Karakter mengangkat objek ke hadapan pandangan mata, membekukan pergerakan jalan, dan mengalihkan input mouse untuk memutar objek secara bebas pada sumbu $X, Y, Z$.
-  \item \textbf{Cara Kerja (How It Works):} Dibangun menggunakan Blueprint Actor Component (\texttt{BPC\_InspectableComponent}). Saat dipicu, pemain dapat melakukan zoom-in menggunakan \textit{scroll wheel} mouse. Sistem mengecek collision komponen dengan \textit{raycast} presisi tinggi; jika pemain memutar bagian belakang patung dan mengarahkan kursor ke lempeng tersembunyi, tombol interaksi sekunder memungkinkan pemain menggeser lempeng tersebut untuk mengeluarkan anak kunci kuningan yang terselip di rongga internal objek.
-\end{itemize}
-
-\subsection{Mekanik \#2: Sistem Gembok Kombinasi \& Brankas Putar (Dial Lock System)}
-\teamBadges{\badgeHafidz}
-\begin{itemize}
-  \item \textbf{Deskripsi:} Berbagai pintu lemari obat, koper tua, dan gerbang rantai dikunci dengan gembok kombinasi silinder 4 digit serta brankas dinding ber-dial putar mekanik. Pemain tidak sekadar menekan menu UI 2D datar, melainkan berinteraksi langsung dengan silinder 3D di dunia permainan.
-  \item \textbf{Cara Kerja (How It Works):} Interaksi memanfaatkan Blueprint Actor khusus (\texttt{BP\_}\allowbreak\texttt{CombinationLock}). Pemain mengklik salah satu dari empat gelang silinder dan menyeret mouse ke atas/bawah untuk memutar angka $0$--$9$. Setiap pergantian angka memicu animasi perputaran fisik silinder disertai efek suara \textit{haptic click} yang renyah. Ketika kombinasi angka sesuai dengan nilai integer rahasia (misal: ``1-9-8-8''), kait besi gembok memantul keluar (\textit{spring out}) dengan animasi fisika dan pintu lemari berayun terbuka.
-\end{itemize}
-
-\subsection{Mekanik \#3: Sistem Inventaris Diegetik \& Penggabungan Item (Inventory \& Item Chaining)}
-\teamBadges{\badgeHafidz}
-\begin{itemize}
-  \item \textbf{Deskripsi:} Pemain memiliki kapasitas inventaris terbatas (8 slot) yang dirancang secara diegetik berupa kantong jaket dan koper meja kerja. Pemain dapat membawa kunci, sekring lampu, tuas engkol, dan lembaran kertas catatan.
-  \item \textbf{Cara Kerja (How It Works):} Komponen \texttt{BPC\_Inventory} menangani penyimpanan struktur data item (\texttt{FItemData}). Pemain dapat memilih item di tangan (\textit{Hold in Hand}) untuk dicocokkan ke objek lingkungan, atau menggabungkan dua item yang saling melengkapi (misalnya: menggabungkan \textit{Batu Baterai AA} dengan \textit{Senter Saku UV} untuk menyalakan cahaya ultraviolet pendeteksi tinta tak kasat mata).
-\end{itemize}
-
-\subsection{Mekanik \#4: Teka-Teki Frekuensi Radio \& Sinkronisasi Jam Bandul (Audio-Temporal Puzzle)}
-\teamBadges{\badgeHafidz}
-\begin{itemize}
-  \item \textbf{Deskripsi:} Di sudut ruang tamu terdapat radio tabung kuno era 1950-an dan jam dinding pendulum kayu raksasa. Pemain harus menyelaraskan jarum jam dengan petunjuk waktu yang tersamar di balik siaran gelombang pendek radio.
-  \item \textbf{Cara Kerja (How It Works):} Pemain memutar kenop radio tabung; gelombang statis berdesis hingga frekuensi tepat tercapai (misal: 104.2 kHz), di mana terdengar siaran rekaman lonceng tua berdentang sebanyak 7 kali pada pukul ``07:35''. Pemain kemudian menuju jam pendulum, memutar jarum jam analog ke pukul 07:35, yang secara mekanis memicu tuas internal jam menjatuhkan kunci gerbang bawah tanah ke lantai keramik.
-\end{itemize}
-
 \clearpage
 
 %======================================================================
-% BAB 3: STORY AND GAMEPLAY
+% BAB 2: WHAT SETS THIS PROJECT APART & SYSTEM DESIGN
 %======================================================================
-\chapter{Story and Gameplay}
+\chapter{What Sets This Project Apart dan System Design}
 
-\section{Story (Brief)}
-\teamBadges{\badgeAlfiz}
+\section{Diferensiasi Proyek}
+\noindent Griya Sunyata menggabungkan latar arsitektur Indis-Jawa tahun 1928 dengan interaksi teka-teki fisik, manajemen kewarasan, dan optimasi ringan dalam arsitektur 100\% Blueprint. Tabel~\ref{tab:usp} merangkum empat aspek pembeda utama beserta implementasi teknisnya.
 
-\begin{boxAlfiz}
-\textbf{Ringkasan Cerita (Story Summary / TL;DR):}
-Seorang sejarawan muda terbangun di dalam paviliun utama \textit{Griya Sunyata}, sebuah rumah peninggalan keluarga bangsawan Jawa-Belanda yang ditinggalkan terbengkalai sejak tahun 1988. Di luar, hujan badai hebat memutuskan akses keluar. Menemukan pintu depan terlilit rantai gembok bersegel dan jendela berjeruji baja, ia menyadari rumah ini sengaja disegel bukan untuk menahan orang dari luar agar tidak masuk, melainkan untuk mengurung sesuatu yang teramat berbahaya di dalam. Melalui catatan harian yang berserakan, ia mengungkap kisah tragedi ritual pesugihan hitam keluarga tersebut dan harus memecahkan rangkaian teka-teki ruang demi membuka pintu keluar darurat sebelum entitas bayangan kuno terbangun sepenuhnya.
-\end{boxAlfiz}
+\begin{table}[H]
+\centering
+\caption{Ringkasan Aspek Pembeda Griya Sunyata}
+\label{tab:usp}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Aspek Pembeda} & \textbf{Implementasi Teknis} & \textbf{Dampak bagi Pemain} \\
+\hline
+Rantai Puzzle Berbasis Prasyarat & Blueprint Interface (\texttt{BPI\_Interactable}) memvalidasi status daya, item, dan kode langsung pada aktor 3D. & Setiap objek terkunci memiliki alasan logis dan memberi umpan balik jelas saat dicoba sebelum waktunya. \\
+\hline
+Latar Rumah Indis 1988 & Perpaduan ruang kolonial plafon 3,2 m, ubin vintage, lukisan keluarga Purbasari, hujan, dan sosok Kuntilanak (\texttt{BP\_Shadow}). & Suasana horor terasa dekat dengan konteks lokal Indonesia dan bertumpu pada tekanan ruang tertutup. \\
+\hline
+Roda Inventaris Slow-Motion & Widget \texttt{WBP\_InventoryWheel} 8 slot dengan pelambatan waktu global dan auto-combine pada \texttt{BPC\_Inventory}. & Pemain memeriksa barang dengan tenang tanpa berpindah layar atau memutus perspektif orang pertama. \\
+\hline
+Optimasi Ringan dan Audio 4 Kanal & Empat preset grafis adaptif, auto-benchmark saat start pertama, serta 54 aset audio dalam 4 SoundClass bebas clipping. & Gim berjalan 68 sampai 71 FPS di iGPU Vega 7 pada 1080p dengan umpan balik audio spasial yang bersih. \\
+\hline
+\end{tabularx}
+\end{table}
 
-\section{Story (Detailed)}
-\teamBadges{\badgeAlfiz}
+\section{Core Gameplay Loop dan Alur Status Permainan}
+\noindent Siklus permainan berjalan dalam satu lingkaran umpan balik berkelanjutan dari menu utama hingga salah satu dari tiga kondisi akhir, seperti ditunjukkan pada Gambar~\ref{fig:core_loop}. Selama pemain menjelajah dan memecahkan teka-teki, subsistem kewarasan (\texttt{BPC\_Sanity}) dan jam tengah malam (\texttt{BPC\_Midnight}) berjalan paralel sebagai tekanan konstan yang terhenti hanya saat menu jeda dibuka.
 
-\subsection{Latar Belakang Lore (Background Lore)}
-\noindent Pada awal dekade 1920-an, \textit{Griya Sunyata} dibangun oleh perpaduan arsitek Belanda Jan van Houten dan bangsawan pribumi Raden Mas Purbasari. Rumah ini berdiri megah sebagai simbol akulturasi aristokrasi dan kekayaan perkebunan kopi di lereng bukit. Namun, di balik kemegahannya, keluarga Purbasari dilanda krisis keuangan parah pasca kemerdekaan, yang mendorong sang kepala keluarga menempuh jalan pintas: perjanjian mistis tumbal pesugihan ruang sembilan.
-
-\noindent Pada malam satu Suro tahun 1988, seluruh penghuni rumah tiba-tiba lenyap tanpa meninggalkan jasad. Sebelum menghilang, Raden Mas Purbasari yang dirundung penyesalan dan teror paranoia memasang serangkaian sistem penguncian mekanikal rumit dan segel simbolis di sekeliling rumah agar kutukan entitas yang dipanggilnya tidak merambat keluar mencelakai warga desa di kaki bukit.
-
-\subsection{Alur Narasi Permainan (Game Narrative Arc)}
-\teamBadges{\badgeAlfiz}
-\begin{enumerate}
-  \item \textbf{Prolog -- Ruang Tidur Utama (The Waking):} Pemain membuka mata di atas ranjang berkelambu berdebu. Pintu kamar terkunci. Di atas nakas terdapat sepucuk surat usang bertanggal 15 Oktober 1988 yang memperingatkan: \textit{``Siapa pun yang membaca ini, jangan pernah matikan lentera. Carilah empat anak kunci sebelum lonceng tengah malam berdentang.''}
-  \item \textbf{Babak I -- Ruang Kerja \& Galeri Lukisan (The Secrets):} Pemain berhasil meloloskan diri dari kamar tidur menuju ruang kerja. Di sini terkuak sejarah keluarga melalui lukisan silsilah yang matanya seolah menatap pemain. Pemain harus menyalakan sekring lampu dan memecahkan brankas dinding untuk mendapatkan kunci perpustakaan.
-  \item \textbf{Babak II -- Perpustakaan Tersembunyi (The Hidden Sanctum):} Di balik rak buku geser, ditemukan ruang altar rahasia tempat ritual keluarga dilakukan. Catatan di atas meja marmer membeberkan kode sandi gerbang besi utama serta ritual pembatalan kutukan.
-  \item \textbf{Klimaks \& Epilog -- Ruang Bawah Tanah Menuju Gerbang Belakang (The Escape):} Di bawah lorong batu bata berlumut, pemain berhadapan dengan gerbang besi berat. Dengan memadukan 4 kunci ornamen dan memasukkan kode kombinasi 4 digit, gerbang berderit terbuka ke pekarangan luar saat fajar mulai merekah menembus kabut pagi.
-\end{enumerate}
-
-\section{Gameplay (Brief)}
-\teamBadges{\badgeHafidz}
-
-\begin{boxHafidz}
-\textbf{Ringkasan Siklus Gameplay (Gameplay Summary):}
-Gameplay \textit{Griya Sunyata} berfokus pada siklus investigasi lingkungan (\textit{Explore} $\rightarrow$ \textit{Inspect} $\rightarrow$ \textit{Deduce} $\rightarrow$ \textit{Unlock} $\rightarrow$ \textit{Progress}). Pemain mengeksplorasi ruangan dalam sudut pandang orang pertama, menemukan petunjuk naratif dan objek interaktif, memecahkan teka-teki logika dengan memanipulasi objek mekanis 3D, membuka jalur/pintu baru, dan akhirnya meloloskan diri dari rumah secara utuh.
-\end{boxHafidz}
-
-\clearpage
-\section{Gameplay (Detailed)}
-\teamBadges{\badgeHafidz}
-
-\noindent Diagram alur logika puzzle permainan ditampilkan pada Gambar~\ref{fig:puzzle_loop}.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-  node distance=1.1cm and 1.6cm,
-  boxH/.style={rectangle, draw=colorHafidz, fill=bgHafidz, very thick, rounded corners=4pt, text width=3.3cm, align=center, font=\sffamily\footnotesize},
-  boxA/.style={rectangle, draw=colorAlfiz, fill=bgAlfiz, very thick, rounded corners=4pt, text width=3.3cm, align=center, font=\sffamily\footnotesize},
-  boxD/.style={rectangle, draw=colorDanny, fill=bgDanny, very thick, rounded corners=4pt, text width=3.3cm, align=center, font=\sffamily\footnotesize},
-  boxL/.style={rectangle, draw=colorLambang, fill=bgLambang, very thick, rounded corners=4pt, text width=3.3cm, align=center, font=\sffamily\footnotesize},
-  arr/.style={->, >=Stealth, thick, draw=neutralDark}
+  proc/.style={rectangle, draw=wordBorder, fill=diagFill, line width=0.6pt, text width=2.85cm, minimum height=1.02cm, align=center, font=\scriptsize, inner sep=4pt},
+  dec/.style={diamond, aspect=1.95, draw=wordBorder, fill=diagKey, line width=0.65pt, text width=1.82cm, inner sep=1.5pt, align=center, font=\scriptsize},
+  term/.style={rectangle, rounded corners=4pt, draw=coverDark, fill=wordHeaderBg, line width=0.8pt, text width=2.85cm, minimum height=0.95cm, align=center, font=\scriptsize\bfseries, inner sep=4pt},
+  lose/.style={rectangle, rounded corners=4pt, draw=coverDark, fill=coverDark, text=white, line width=0.8pt, text width=2.85cm, minimum height=0.95cm, align=center, font=\scriptsize\bfseries, inner sep=4pt},
+  arr/.style={->, >=Stealth, line width=0.7pt, draw=wordBorder}
 ]
+% Grid ortogonal eksplisit: X = 0, 4.15, 8.3, 12.45 ; Y = 0, -2.35, -4.85, -7.05
+% Baris 1: Alur Masuk & Eksplorasi
+\node[term] (menu)    at (0, 0)     {Menu Utama\\(\texttt{Lvl\_MainMenu})};
+\node[proc] (intro)   at (4.15, 0)  {Film Loading 5 Shot\\\& Prolog 3 Halaman};
+\node[proc] (explore) at (8.3, 0)   {Eksplorasi Ruang 3D\\(WASD, Sprint, Senter F)};
+\node[proc] (trace)   at (12.45, 0) {Raycast Fokus\\(\texttt{BPC\_Interaction}) + E};
 
-% Nodes
-\node[boxA] (n1) {\textbf{Prolog: Kamar Tidur}\\\scriptsize Temukan Kunci Laci Meja di Balik Lis Dinding};
-\node[boxH, right=of n1] (n2) {\textbf{Puzzle 1: Buka Laci}\\\scriptsize Dapatkan Catatan Diary \& Baterai AA};
-\node[boxD, below=of n2] (n3) {\textbf{Puzzle 2: Gembok Koper}\\\scriptsize Input Kode 4 Digit (Tahun 1928) $\rightarrow$ Ambil Senter UV};
-\node[boxL, left=of n3] (n4) {\textbf{Puzzle 3: Coretan UV}\\\scriptsize Sorot Dinding dengan Senter UV $\rightarrow$ Simbol Sandi Jam};
-\node[boxH, below=of n4] (n5) {\textbf{Puzzle 4: Jam Pendulum}\\\scriptsize Setel Waktu 07:35 Sesuai Petunjuk Radio Kuno};
-\node[boxD, right=of n5] (n6) {\textbf{Puzzle 5: Brankas Rahasia}\\\scriptsize Dapatkan Kunci Utama Gerbang Besi Luar};
-\node[boxA, below=of n6] (n7) {\textbf{Epilog: Gerbang Terbuka}\\\scriptsize Melarikan Diri Menembus Fajar (Escape Victory)};
+% Baris 2: Jeda, Tekanan Paralel, Inventaris, Validasi Syarat
+\node[proc] (pause)    at (0, -2.35)     {Menu Jeda (\texttt{Esc}/\texttt{P})\\\& Pengaturan (\texttt{.sav})};
+\node[proc] (pressure) at (4.15, -2.35)  {Subsistem Paralel\\\texttt{BPC\_Sanity} + \texttt{Midnight}};
+\node[proc] (inv)      at (8.3, -2.35)   {Inventaris 8 Slot (\texttt{Tab})\\\& Auto-Combine Item};
+\node[dec]  (cond)     at (12.45, -2.35) {Syarat Puzzle\\Terpenuhi?};
 
-% Paths
-\draw[arr] (n1) -- (n2);
-\draw[arr] (n2) -- (n3);
-\draw[arr] (n3) -- (n4);
-\draw[arr] (n4) -- (n5);
-\draw[arr] (n5) -- (n6);
-\draw[arr] (n6) -- (n7);
+% Baris 3: Lose Ending, Checkpoint, Hasil Aksi
+\node[lose] (lose)   at (4.15, -4.85)  {Lose Ending:\\Hilang Akal / 00:00};
+\node[proc] (cp)     at (8.3, -4.85)   {Autosave Checkpoint\\(\texttt{CP1} / \texttt{CP2} ke \texttt{Griya.sav})};
+\node[proc] (unlock) at (12.45, -4.85) {Buka Objek / Kunci /\\Listrik / Petunjuk Baru};
 
+% Baris 4: Win Ending (lurus tepat di bawah Checkpoint)
+\node[term] (win) at (8.3, -7.05) {Gerbang Terbuka $\rightarrow$\\Win Ending: Kamu Lolos};
+
+% Panah Baris 1 (horizontal bersih)
+\draw[arr] (menu) -- (intro);
+\draw[arr] (intro) -- (explore);
+\draw[arr] (explore) -- (trace);
+
+% Panah Baris 1 -> Baris 2 (dua jalur terpisah, nol tabrakan)
+\draw[arr] (trace) -- (cond);
+\draw[arr] ($(explore.south)+(-0.65cm,0)$) -- ++(0,-0.45cm) -| (pressure.north);
+\draw[arr] ($(inv.north)+(0.55cm,0)$) -- ($(explore.south)+(0.55cm,0)$);
+
+% Panah Baris 2 (ruang lega di kanan-kiri label Beku dan Belum)
+\draw[arr, <->] (pause) -- node[above=3pt, font=\tiny\bfseries]{Beku} (pressure);
+\draw[arr] (cond.west) -- node[above=3pt, font=\tiny\bfseries]{Belum} (inv.east);
+
+% Panah Baris 2 -> Baris 3 (vertikal lurus sempurna)
+\draw[arr] (cond.south) -- node[right=4pt, font=\tiny\bfseries]{Ya} (unlock.north);
+\draw[arr] (pressure.south) -- node[right=4pt, font=\tiny\bfseries, align=left]{Sanity = 0\\atau 00:00} (lose.north);
+
+% Panah Baris 3 & Baris 4
+\draw[arr] (unlock.west) -- (cp.east);
+\draw[arr] (cp.north) -- node[right=4pt, font=\tiny]{Lanjut} (inv.south);
+\draw[arr] (cp.south) -- node[right=4pt, font=\tiny\bfseries]{Gerbang + Kunci} (win.north);
+\draw[arr] (lose.west) -| node[pos=0.25, below=3pt, font=\tiny\bfseries]{Muat Checkpoint} (pause.south);
 \end{tikzpicture}
-\caption{Diagram Alur Ketergantungan Rantai Puzzle (\textit{Chained Puzzle Progression Graph})}
-\label{fig:puzzle_loop}
+\caption{Flowchart Core Gameplay Loop dan Alur Status Permainan Griya Sunyata}
+\label{fig:core_loop}
 \end{figure}
 
-\subsection{Kondisi Kegagalan \& Kemenangan (Win/Loss Conditions)}
-\teamBadges{\badgeHafidz}
-\begin{itemize}
-  \item \textbf{Kondisi Kemenangan (Victory Condition):} Pemain berhasil memecahkan seluruh rangkaian puzzle utama, membuka gembok rantai gerbang luar, dan melangkah keluar dari area pagar Griya Sunyata sebelum waktu survival habis.
-  \item \textbf{Kondisi Kegagalan (Failure / Tension Metric):} Permainan memiliki indikator ketegangan psikologis (\textit{Sanity Meter}). Jika pemain berada terlalu lama dalam kegelapan total tanpa lentera/senter, tingkat kecemasan meningkat tajam yang ditandai dengan distorsi penglihatan (\textit{post-process chromatic aberration}), halusinasi bisikan audio yang mengaburkan petunjuk suara, dan tangan karakter mulai gemetar sehingga mempersulit pemutaran dial gembok.
-\end{itemize}
+\section{Core Gameplay Mechanics (Detailed)}
+
+\subsection{Mekanik 1: Eksplorasi Orang Pertama, Stamina, dan Senter}
+\noindent Pemain bergerak dengan \texttt{W}, \texttt{A}, \texttt{S}, \texttt{D} serta berlari dengan menahan \texttt{Left Shift}. Saat stamina turun di bawah 99,9\%, bilah \textit{Tenaga} muncul otomatis di bawah layar lalu menghilang kembali setelah penuh. Kamera memindai objek interaktif menggunakan \textit{line trace} pada \texttt{BPC\_Interaction} dan menampilkan keterangan tombol \texttt{E}. Setiap aksi mengambil barang, menggeser lis dinding, atau memasang sekring memicu animasi tangan kanan melalui \texttt{BPC\_Hands}, sementara tangan kiri memegang senter dengan ayunan langkah halus dari \texttt{BPC\_TorchBob} yang dapat dinyalakan atau dimatikan lewat tombol \texttt{F}.
+
+\subsection{Mekanik 2: Gembok Kombinasi dan Penyetel Waktu 4 Dial}
+\noindent Koper tua di Kamar Tidur dan jam bandul di Ruang Kerja memakai aktor \texttt{BP\_CombinationLock} dengan empat silinder angka \texttt{BP\_LockDial}. Pemain membidik langsung tiap silinder di dunia 3D dan menekan \texttt{E} untuk memutar angka 0 sampai 9, termasuk putaran kembali dari 9 ke 0 (\textit{wrap-around}). Kode yang salah (seperti \texttt{0001} pada koper atau \texttt{07:34} pada jam) membuat pengunci tetap tertutup. Saat empat dial cocok dengan kode target (\texttt{1928} untuk koper dan \texttt{07:35} untuk jam), mekanisme langsung membuka tutup koper atau laci jam.
+
+\subsection{Mekanik 3: Inventaris 8 Slot, Auto-Combine, dan Senter UV}
+\noindent Komponen \texttt{BPC\_Inventory} menampung hingga delapan item. Menahan \texttt{Tab} menampilkan roda inventaris \texttt{WBP\_InventoryWheel} sambil menurunkan dilasi waktu global agar pemain tetap tenang memilih barang dengan mouse atau tombol \texttt{Z}/\texttt{C}. Sistem menjalankan penggabungan otomatis untuk item berpasangan: ketika pemain telah membawa \textit{Baterai AA} dari laci meja lalu mengambil \textit{Senter UV (tanpa baterai)} dari koper, keduanya langsung menyatu menjadi \textit{Senter UV} aktif. Keberadaan Senter UV menampilkan coretan cat fosfor \texttt{BP\_UVClue} bertuliskan \texttt{104.2} pada dinding utara kamar tidur.
+
+\subsection{Mekanik 4: Sirkuit Listrik, Radio Tabung, dan Brankas}
+\noindent Ruang Kerja pada awalnya berada dalam kondisi listrik padam sehingga radio tabung tidak memberi respons saat diputar. Setelah pemain mengambil \textit{Sekring} di atas meja kerja dan memasangnya ke \texttt{BP\_FuseBox}, lampu gantung ruang kerja, lampu redup lorong, dan suplai daya radio aktif bersamaan. Pemain lalu memutar kenop \texttt{BP\_Radio} melintasi rentang 100,0 sampai 107,0 MHz (dengan \textit{wrap-around} kembali ke 100,0 MHz). Pada frekuensi \texttt{104.2 MHz}, siaran suara berbunyi memberi petunjuk pukul \texttt{07:35} untuk membuka laci jam berisi \textit{Kunci Brankas}, yang kemudian membuka brankas dinding penyimpan \textit{Kunci Gerbang}.
+
+\subsection{Mekanik 5: Kewarasan, Jam Tengah Malam, dan Sistem Jeda}
+\noindent Komponen \texttt{BPC\_Sanity} menurunkan nilai kewarasan lebih cepat saat senter dimatikan atau saat pemain mengabaikan kemunculan Kuntilanak (\texttt{BP\_Shadow}) di 12 titik ruang. Penurunan kewarasan menaikkan intensitas efek post-process \texttt{BP\_InsanityFX}, detak jantung, dan bisikan. Secara bersamaan, \texttt{BPC\_Midnight} menjalankan jam HUD dari 23:30 hingga 00:00 dalam 1.200 detik. Menekan \texttt{Esc} atau \texttt{P} membuka menu jeda (\texttt{WBP\_Menu}) yang membekukan waktu serta kewarasan dan menyediakan pengaturan 4 kanal volume, sensitivitas mouse, serta preset grafis yang langsung tersimpan ke \texttt{Pengaturan.sav}.
+
+\section{Skema Kontrol dan Pemetaan Input}
+\noindent Pemetaan kontrol disusun melalui \textit{Enhanced Input System} Unreal Engine 5.8 agar familiar bagi pemain gim orang pertama di PC, seperti dirangkum pada Tabel~\ref{tab:controls}.
+
+\begin{table}[H]
+\centering
+\caption{Pemetaan Input Keyboard, Mouse, dan Gamepad}
+\label{tab:controls}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Aksi Permainan} & \textbf{Keyboard / Mouse} & \textbf{Gamepad} & \textbf{Input Action / Efek} \\
+\hline
+Berjalan & \texttt{W}, \texttt{A}, \texttt{S}, \texttt{D} & Stik Kiri & \texttt{IA\_Move}, pemicu suara langkah sesuai lantai. \\
+\hline
+Berlari (Sprint) & Tahan \texttt{Left Shift} & Klik Stik Kiri & \texttt{IA\_Sprint}, memunculkan meter \textit{Tenaga}. \\
+\hline
+Arah Pandang & Gerakan Mouse & Stik Kanan & \texttt{IA\_Look}, sensitivitas dapat diatur di Pengaturan. \\
+\hline
+Interaksi / Ambil / Tutup Catatan & \texttt{E} & Tombol A / X & \texttt{IA\_Interact}, memanggil \texttt{BPI\_Interactable}. \\
+\hline
+Senter Nyala / Mati & \texttt{F} & Tombol Y & Mengalihkan cahaya senter dan laju kewarasan. \\
+\hline
+Roda Inventaris & Tahan \texttt{Tab} + Mouse / \texttt{Z},\texttt{C} & LB / RB & Membuka \texttt{WBP\_InventoryWheel} dengan slow-motion. \\
+\hline
+Menu Jeda dan Lewati Intro & \texttt{Esc} atau \texttt{P} / \texttt{Spasi} & Start / A & Membekukan waktu permainan / melewati film 5 shot. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Parameter Numerik dan Keseimbangan Sistem}
+\noindent Seluruh angka penyeimbang (\textit{balancing}) dicatat secara eksplisit pada Tabel~\ref{tab:balancing} berdasarkan konfigurasi aktual di proyek Unreal Engine 5.8 agar mudah dievaluasi dan disetel ulang tanpa menebak nilai.
+
+\begin{table}[H]
+\centering
+\caption{Parameter Numerik dan Konfigurasi Keseimbangan Permainan}
+\label{tab:balancing}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.7cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Subsistem} & \textbf{Nilai Konfigurasi} & \textbf{Alasan Perancangan} \\
+\hline
+Timer Tengah Malam (\texttt{BPC\_Midnight}) & 1.200 detik (20 menit), tampilan 23:30 ke 00:00 & Cukup untuk satu kali permainan santai, tetapi tetap memberi rasa terdesak mendekati 23:55. \\
+\hline
+Kewarasan \& Kuntilanak & 12 titik spawn tetap (\texttt{SHADOW\_SPOTS}), skala 0-100\% & Sebaran titik mencakup Kamar Tidur (4), Ruang Kerja (5), dan Lorong (3) tanpa menghalangi jalur sempit. \\
+\hline
+Inventaris \& Stamina & 8 slot radial; bilah \textit{Tenaga} tersembunyi bila $\ge 99{,}9\%$ & Menjaga layar HUD tetap lapang saat pemain berjalan tenang dan hanya muncul saat sprint. \\
+\hline
+Gembok Dial \& Radio & Dial 0-9 \textit{wrap-around}; Radio 100,0-107,0 MHz & Mencegah pemain terjebak di batas angka atas dan memastikan pencarian frekuensi terasa konsisten. \\
+\hline
+Pencahayaan Ruang & Lampu minyak 2,2 cd (4,2 m); bohlam 5,0 cd (6,2 m); bulan 16,0 cd (7,2 m); kabut 0,012 & Membatasi radius lampu \textit{deferred} agar beban GPU tetap rendah (5,5 ms di iGPU) sekaligus menjadikan senter sumber cahaya utama. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Rancangan Antarmuka Pengguna (UI/UX) dan HUD}
+\noindent Antarmuka mengusung gaya tipografi arsip lama: serif (\textit{TeX Gyre Pagella}) untuk judul dan HUD, kursif (\textit{TeX Gyre Chorus}) untuk catatan tulisan tangan, serta monospace (\textit{Latin Modern Mono}) untuk keterangan kontrol. Di dalam permainan, HUD dibuat minimalis: bilah \textit{Kewarasan} tipis di kiri atas, jam \textit{Menjelang tengah malam} di kanan atas, daftar item singkat di kiri bawah, dan keterangan interaksi \texttt{[E]} di tengah hanya saat membidik objek. Gambar~\ref{fig:ui_showcase} memperlihatkan panel Pengaturan 4 kanal audio dan Roda Inventaris 8 slot pada build akhir.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.485\textwidth}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr\textwidth-1pt\relax]{images/ss_settings.png}}
+  \caption{Panel Pengaturan 4 kanal audio, sensitivitas, dan grafis}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.485\textwidth}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr\textwidth-1pt\relax]{images/ss_wheel.png}}
+  \caption{Roda Inventaris 8 slot (\texttt{WBP\_InventoryWheel})}
+\end{subfigure}
+\caption{Implementasi Panel Pengaturan dan Roda Inventaris Slow-Motion pada Build UE 5.8}
+\label{fig:ui_showcase}
+\end{figure}
 
 \clearpage
 
 %======================================================================
-% BAB 4: ASSETS NEEDED
+% BAB 3: STORY, WORLDBUILDING, DAN LEVEL DESIGN
 %======================================================================
-\chapter{Assets Needed}
+\chapter{Story, Worldbuilding, dan Level Design}
 
-\section{2D Assets}
-\teamBadges{\badgeDanny}
+\section{Story (Brief dan Detailed)}
+\noindent Seorang pencatat arsip mendatangi Griya Sunyata untuk mendata peninggalan keluarga bangsawan Raden Mas Purbasari, sebuah rumah Indis di tengah hutan yang kosong sejak Oktober 1988. Hujan badai dan kabut tebal memutus jalan kembali ke desa sehingga ia terpaksa bermalam dan tertidur di kamar utama. Saat terbangun pukul 23:30, pintu kamar terkunci dari luar, lampu minyak menyala sendiri, dan sepucuk surat tahun 1988 memperingatkannya untuk menemukan empat anak kunci sebelum tengah malam.
 
-\begin{boxDanny}
-\textbf{Kebutuhan Aset Visual 2D (Textures, UI, \& Decals):}
+\subsection{Latar Belakang Keluarga Purbasari dan Entitas}
+\noindent Griya Sunyata selesai dibangun pada tahun 1928 dengan arsitektur campuran kolonial Belanda dan ukiran kayu Jawa. Pada akhir 1980-an, keluarga Purbasari mengalami keterpurukan hingga melakukan perjanjian gelap di dalam rumah. Pada Oktober 1988, seluruh anggota keluarga lenyap mendadak. Sebelum menghilang, kepala keluarga mengunci seluruh akses dengan gembok, brankas, dan pengaman tersembunyi agar entitas bayangan yang menetap di rumah tidak keluar ke desa. Tiga peran utama hadir dalam cerita:
 \begin{itemize}
-  \item \textbf{Environment Textures (PBR 2K/4K):} Tekstur kayu jati lapuk berdebu (\textit{aged teak wood}), ubin keramik semen bermotif vintage era kolonial (\textit{encaustic cement tiles}), plesteran dinding bata lembap terkelupas, kaca patri berwarna (\textit{stained glass}), dan kuningan berkarat hijau (\textit{patina brass}).
-  \item \textbf{Heightmap \& Normal Map Data:} Detail relief ukiran flora Jawa pada daun pintu jati dan tekstur retakan mikro plester dinding tua.
-  \item \textbf{UI / HUD Graphics:}
-    \begin{itemize}
-      \item Crosshair dinamis minimalis (titik netral berubah menjadi ikon tangan saat mendeteksi objek interaktif).
-      \item Slot inventaris dengan frame logam antik tembaga.
-      \item Widget pop-up pembaca dokumen kertas kuno dengan font tulisan tangan kaligrafi dan mesin tik.
-      \item Indikator daya baterai senter dan level minyak lentera.
-    \end{itemize}
-  \item \textbf{Decals \& In-Game Lore Artworks:}
-    \begin{itemize}
-      \item Robekan halaman buku harian Raden Mas Purbasari berbahasa Indonesia ejaan lama dan Belanda.
-      \item Coretan kapur rahasia dan cat fosfor yang hanya tampak di bawah sinar ultraviolet (UV).
-      \item Lukisan potret keluarga bangsawan minyak di atas kanvas dengan retakan cat (\textit{craquelure}).
-    \end{itemize}
+  \item Pencatat Arsip (Protagonis): karakter tanpa senjata yang membawa senter dan mengandalkan pengamatan terhadap dokumen keluarga untuk melarikan diri.
+  \item Keluarga Raden Mas Purbasari (Latar Naratif): hadir melalui surat, catatan harian, potret keluarga yang matanya dicoret, dan siaran radio.
+  \item Sosok Kuntilanak (\texttt{BP\_Shadow}): entitas antagonis yang muncul di sudut gelap kamar, ruang kerja, serta lorong batu bata, menguras kewarasan pemain bila dibiarkan terlalu dekat.
 \end{itemize}
-\end{boxDanny}
 
-\section{3D Assets}
-\teamBadges{\badgeDanny}
+\subsection{Arsip Naratif Dalam Permainan}
+\noindent Informasi cerita dan kode teka-teki disampaikan melalui empat arsip utama yang terpasang langsung di dunia permainan, seperti tercantum pada Tabel~\ref{tab:narrative_docs}.
 
-\begin{boxDanny}
-\textbf{Kebutuhan Aset Model 3D (Modular Kit \& Props):}
-\begin{itemize}
-  \item \textbf{Character List:}
-    \begin{itemize}
-      \item \textbf{Character \#1 (Protagonist Hands):} Model lengan dan tangan sudut pandang orang pertama (\textit{first-person arms mesh}) bertekstur kemeja lusuh berdebu.
-      \item \textbf{Character \#2 (The Shadow Entity):} Siluet bayangan hitam berwujud kabut tipis volumetrik yang sesekali melintas di balik jendela atau lorong gelap.
-    \end{itemize}
-  \item \textbf{Environmental Art Lists:}
-    \begin{itemize}
-      \item \textbf{Modular Architecture:} Dinding pilar tinggi kolonial ($3\text{m}\times 4\text{m}$), kusen pintu ganda, jendela krepyak, tangga kayu spiral berukir.
-      \item \textbf{Interactive Furniture:} Meja biro kerja jati 5 laci, lemari kaca buku geser, ranjang kanopi berdebu.
-      \item \textbf{Puzzle Props \& Locks:} Jam bandul lemari raksasa (\textit{Grandfather Clock}), radio tabung kuno, brankas besi baja berat model dial putar, gembok kombinasi silinder 4 digit, gembok besi berkarat, dan kunci ornamen tembaga bermotif Jawa.
-    \end{itemize}
-\end{itemize}
-\end{boxDanny}
+\begin{table}[H]
+\centering
+\caption{Daftar Dokumen dan Petunjuk Naratif Dalam Gim}
+\label{tab:narrative_docs}
+\footnotesize\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.0cm}|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Nama Arsip} & \textbf{Lokasi} & \textbf{Isi Kutipan Utama} & \textbf{Fungsi Puzzle} \\
+\hline
+Surat, 15 Oktober 1988 & Nakas Kamar Tidur & \textit{"...jangan pernah matikan lentera. Carilah empat anak kunci sebelum tengah malam... Kunci laci kusembunyikan di balik lis dinding dekat jendela."} & Mengarahkan pemain ke lis dinding barat (\texttt{KT\_Clue\_\allowbreak LisDinding}). \\
+\hline
+Catatan Harian R.M. Purbasari & Laci meja tulis (Kamar Tidur) & \textit{"Griya ini selesai dibangun tahun 1928. Angka itu pula yang kupasang pada gembok koperku."} & Memberi kode 4 digit koper (\texttt{1928}). \\
+\hline
+Coretan Fosfor UV & Dinding utara Kamar Tidur & \textit{"Angka 104.2, dengan gambar gelombang radio di sampingnya."} (tampak setelah Senter UV aktif) & Memberi frekuensi radio tabung (\texttt{104.2 MHz}). \\
+\hline
+Siaran Radio Tabung & Sudut tenggara Ruang Kerja & \textit{"...lonceng tua berdentang tujuh kali... tepat pukul 07:35..."} & Memberi kode 4 dial jam bandul (\texttt{07:35}). \\
+\hline
+\end{tabularx}
+\end{table}
 
-\section{Sound Assets}
-\teamBadges{\badgeLambang}
+\subsection{Tahapan Alur Cerita Tiap Babak}
+\noindent Progresi naratif terbagi menjadi empat tahap berurutan yang menyatukan pembacaan arsip dengan eksplorasi ruangan:
+\begin{enumerate}
+  \item Prolog di Kamar Tidur Utama: narasi pembuka tiga halaman menjelaskan kedatangan pemain dan situasi rumah yang terkunci. Di atas nakas terdapat Surat 15 Oktober 1988 yang menyebut lokasi kunci laci di balik lis dinding dekat jendela barat.
+  \item Babak 1 di Kamar Tidur: pemain menggeser lis dinding untuk mengambil \textit{Kunci Laci}, membaca Catatan Harian (tahun pendirian 1928) serta mengambil \textit{Baterai AA}, memutar koper kombinasi \texttt{1928} untuk merakit \textit{Senter UV} aktif dan memperoleh \textit{Kunci Kamar}, lalu membaca coretan fosfor \texttt{104.2} sebelum melangkah ke Ruang Kerja.
+  \item Babak 2 di Ruang Kerja: begitu memasuki ruangan, autosave Checkpoint 1 aktif. Pemain mengambil \textit{Sekring} di meja kerja untuk memulihkan daya listrik, menyetel radio tabung ke \texttt{104.2 MHz} hingga terdengar petunjuk pukul \texttt{07:35}, menyetel jam bandul untuk memperoleh \textit{Kunci Brankas}, lalu membuka brankas dinding penyimpan \textit{Kunci Gerbang}.
+  \item Babak 3 di Lorong dan Pekarangan: melewati pintu lorong memicu autosave Checkpoint 2. Di lorong batu bata sepanjang 10 meter, sosok Kuntilanak dapat muncul mengawasi pemain. Pemain berlari menuju gerbang besi, membukanya dengan \textit{Kunci Gerbang}, dan melintasi \texttt{PK\_EscapeTrigger} di pekarangan hujan.
+\end{enumerate}
 
-\begin{boxLambang}
-\textbf{Kebutuhan Aset Audio \& MetaSounds Implementation:}
-\begin{itemize}
-  \item \textbf{Sound List (Ambient):}
-    \begin{itemize}
-      \item \textbf{Outside (Level 1--3):} Desau angin kencang di sela pohon beringin tua, gemuruh hujan deras menerpa atap seng, sambaran petir menggelegar bergaung.
-      \item \textbf{Inside (Level 1--3):} Derit pelan lantai kayu lapuk, detak jam dinding pendulum bergaung statis, tetesan air bocor ke ember seng, bisikan lirih frekuensi rendah (\textit{subtle eerie whispers}).
-    \end{itemize}
-  \item \textbf{Sound List (Player):}
-    \begin{itemize}
-      \item \textbf{Character Movement Sound List:} Langkah kaki dinamis (ubin semen, karpet tebal, papan kayu berongga).
-      \item \textbf{Character Hit / Collision Sound List:} Sentuhan fisik saat membentur pintu terkunci, benturan bahu pada lemari kayu.
-      \item \textbf{Character on Injured / Death Sound List:} Nafas tersengal-sengal saat sanity menipis, desah tercekat saat lentera padam tiba-tiba.
-    \end{itemize}
-  \item \textbf{Puzzle Feedback Sound List:} Bunyi klik pegas gembok terbuka, derit engsel berkarat berputar, dentang lonceng jam kuno penanda keberhasilan.
-\end{itemize}
-\end{boxLambang}
+\clearpage
+\section{Tata Ruang dan Denah Arsitektur Level}
+\noindent Level \texttt{Lvl\_GriyaSunyata} dirancang menyerupai denah rumah huruf L dengan skala dunia nyata berbasis sentimeter (tebal dinding 20 cm, tinggi plafon kamar dan ruang kerja 3,2 m, tinggi lorong batu bata 2,6 m, tinggi kusen pintu 2,2 m). Gambar~\ref{fig:floorplan} menampilkan denah arsitektur terukur beserta penempatan seluruh objek puzzle, pintu terkunci, titik checkpoint, dan zona kemunculan Kuntilanak sesuai koordinat level aktual.
 
-\section{Code \& Blueprint Architecture}
-\teamBadges{\badgeHafidz}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.92, every node/.style={font=\scriptsize}]
+  % Latar luar pekarangan / hutan tipis (proporsional 1:1 antara sumbu X dan Y)
+  \fill[wordSubBg] (-0.5,-1.0) rectangle (12.9,17.95);
 
-\begin{boxHafidz}
-\textbf{Kebutuhan Skrip \& Arsitektur Blueprint Unreal Engine 5:}
-\begin{itemize}
-  \item \textbf{Character Scripts (Player Pawn/Player Controller):}
-    \begin{itemize}
-      \item \texttt{BP\_EscapePlayerCharacter}: Kontrol first-person responsif, raycast interaksi 200 unit, inspeksi 3D objek.
-      \item \texttt{BPC\_InventoryComponent}: Struktur inventaris 8 slot, sistem penggabungan item dan pemeriksaan detail.
-    \end{itemize}
-  \item \textbf{Ambient Scripts (Runs in the Background):}
-    \begin{itemize}
-      \item \texttt{BP\_AmbientSanityManager}: Pengurangan sanity berbasis durasi kegelapan dan pemicu distorsi visual/audio.
-      \item \texttt{BP\_LightingStormController}: Sinkronisasi kilatan cahaya petir luar dengan hentakan suara guntur.
-    \end{itemize}
-  \item \textbf{Puzzle \& Interactive Object Scripts:}
-    \begin{itemize}
-      \item \texttt{BPI\_InteractableInterface}: Interface seragam untuk \texttt{OnInteract}, \texttt{OnHoverEnter}, dan \texttt{OnItemUsed}.
-      \item \texttt{BP\_PadlockCombination}: Validasi input 4 silinder angka gembok dan trigger animasi buka rantai.
-      \item \texttt{BP\_SafeMechanism}: Pelacakan derajat rotasi dial brankas berdasar input mouse horizontal.
-      \item \texttt{BP\_ElectricalFuseBox}: Validasi sirkuit sakelar sekring paralel/seri untuk menghidupkan daya listrik.
-      \item \texttt{BP\_EscapeGameModeBase}: Penanganan status checkpoint dan sinkronisasi ke \texttt{BP\_GameInstance}.
-    \end{itemize}
-\end{itemize}
-\end{boxHafidz}
+  % Judul Ruang di atas dinding utara (ruang lega, nol tabrakan)
+  \node[font=\footnotesize\bfseries] at (2.5,17.35) {01. KAMAR TIDUR (5,0 m $\times$ 6,0 m)};
+  \node[font=\footnotesize\bfseries] at (8.7,17.35) {02. RUANG KERJA (7,0 m $\times$ 6,0 m)};
+
+  % 01 KAMAR TIDUR (X: 0..5, Y_t: 10.8..16.8)
+  \fill[white] (0,10.8) rectangle (5.0,16.8);
+  \draw[coverDark, line width=1.5pt] (0,10.8) rectangle (5.0,16.8);
+
+  % 02 RUANG KERJA (X: 5.2..12.2, Y_t: 10.8..16.8)
+  \fill[white] (5.2,10.8) rectangle (12.2,16.8);
+  \draw[coverDark, line width=1.5pt] (5.2,10.8) rectangle (12.2,16.8);
+
+  % 03 LORONG GERBANG (X: 7.8..9.8, Y_t: 0.8..10.6)
+  \fill[diagFill] (7.8,0.8) rectangle (9.8,10.6);
+  \draw[coverDark, line width=1.5pt] (7.8,0.8) rectangle (9.8,10.6);
+  \node[rotate=90, font=\scriptsize\bfseries] at (8.3,5.7) {03. LORONG BATU BATA (2,0 m $\times$ 10,0 m)};
+
+  % 04 PEKARANGAN (kotak putus-putus diperlebar agar teks muat dengan margin lega)
+  \draw[wordBorder, dashed, line width=0.8pt] (5.1,-0.8) rectangle (12.5,0.48);
+  \node[font=\scriptsize\bfseries] at (8.8,-0.16) {04. PEKARANGAN \& \texttt{PK\_EscapeTrigger} (WIN)};
+
+  % Jendela Barat & Utara
+  \draw[wordMuted, line width=2.5pt] (0,11.35) -- (0,12.55);
+  \draw[wordMuted, line width=2.5pt] (8.2,16.8) -- (9.4,16.8);
+
+  % OBJEK KAMAR TIDUR
+  \draw[wordBorder, fill=diagFill] (0.2,14.55) rectangle (1.65,16.45);
+  \node[font=\tiny, align=center] at (0.92,15.5) {Ranjang\\Ukir};
+
+  \draw[wordBorder, fill=diagKey] (1.85,15.55) rectangle (2.85,16.45);
+  \node[font=\tiny, align=center] at (2.35,16.0) {Nakas\\Surat '88};
+
+  \draw[coverBrass, fill=diagKey] (3.0,16.48) rectangle (3.92,16.78);
+  \node[font=\tiny] at (3.46,16.18) {UV 104.2};
+
+  \draw[wordBorder, fill=diagKey] (4.0,15.3) rectangle (4.88,16.45);
+  \node[font=\tiny, align=center] at (4.44,15.88) {Koper\\1928};
+
+  \draw[coverBrass, line width=1.9pt] (0.05,12.85) -- (0.05,14.15);
+  \node[anchor=west, font=\tiny] at (0.16,13.5) {Lis (K. Laci)};
+
+  \draw[wordBorder, fill=diagKey] (1.35,10.95) rectangle (3.55,11.82);
+  \node[font=\tiny, align=center] at (2.45,11.38) {Meja + Laci\\(Baterai, Diary)};
+
+  \draw[wordBorder, fill=diagFill] (4.35,11.0) rectangle (4.92,12.45);
+  \node[rotate=90, font=\tiny] at (4.64,11.72) {Lemari};
+
+  % OBJEK RUANG KERJA
+  \draw[wordBorder, fill=diagFill] (6.05,16.48) rectangle (7.75,16.78);
+  \node[font=\tiny] at (6.9,16.18) {Lukisan};
+
+  \draw[wordBorder, fill=diagKey] (7.85,14.55) rectangle (9.85,15.65);
+  \node[font=\tiny, align=center] at (8.85,15.1) {Meja Kerja\\(Sekring)};
+
+  \draw[wordBorder, fill=diagKey] (10.15,15.95) rectangle (11.55,16.72);
+  \node[font=\tiny, align=center] at (10.85,16.34) {Brankas};
+
+  % Dua rak buku dengan label terpisah rapi di sebelah kiri (tidak menabrak batas)
+  \draw[wordBorder, fill=diagFill] (11.68,14.3) rectangle (12.14,15.7);
+  \draw[wordBorder, fill=diagFill] (11.68,12.25) rectangle (12.14,13.65);
+  \node[anchor=east, font=\tiny] at (11.6,15.0) {Rak Buku 1};
+  \node[anchor=east, font=\tiny] at (11.6,12.95) {Rak Buku 2};
+
+  \draw[wordBorder, fill=diagKey] (5.26,12.05) rectangle (5.88,12.88);
+  \node[anchor=west, font=\tiny] at (5.96,12.46) {Kotak Sekring};
+
+  \draw[wordBorder, fill=diagKey] (5.3,10.95) rectangle (6.65,11.75);
+  \node[font=\tiny, align=center] at (5.98,11.35) {Jam 07:35};
+
+  \draw[wordBorder, fill=diagKey] (10.55,10.95) rectangle (12.05,11.75);
+  \node[font=\tiny, align=center] at (11.3,11.35) {Radio 104.2};
+
+  % Bukaan Pintu & Label diletakkan di area lantai terbuka (nol tumpang tindih!)
+  \fill[white] (4.92,13.25) rectangle (5.28,14.3);
+  \draw[coverBrass, line width=1.6pt] (5.1,13.25) -- (5.1,14.3);
+  \node[anchor=east, font=\tiny, fill=white, inner sep=1pt] at (4.92,12.95) {Pintu Kamar};
+
+  \fill[white] (8.2,10.52) rectangle (9.4,10.88);
+  \draw[coverBrass, line width=1.6pt] (8.2,10.7) -- (9.4,10.7);
+  \node[anchor=west, font=\tiny, fill=wordSubBg, inner sep=1.2pt] at (9.95,10.42) {Pintu Lorong};
+
+  \draw[coverBrass, line width=2.2pt] (8.1,0.8) -- (9.5,0.8);
+  \node[anchor=west, font=\tiny\bfseries, fill=wordSubBg, inner sep=1.2pt] at (9.95,1.02) {Gerbang Besi};
+
+  % Alur Pergerakan Makro (digambar sebelum marker agar marker menimpa garis dengan rapi)
+  \draw[->, >=Stealth, dashed, coverBrass, line width=0.95pt]
+    (2.85,13.8) -- (5.95,13.8) -- (8.85,13.8) -- (8.85,9.75) -- (8.85,0.52);
+
+  % Marker Bulat Sempurna (node circle agar tidak pernah gepeng)
+  \node[circle, fill=coverDark, inner sep=2.2pt] at (2.85,13.8) {};
+  \node[anchor=north, font=\tiny\bfseries, fill=white, inner sep=1pt] at (2.85,13.52) {Start (23:30)};
+
+  \node[circle, fill=coverBrass, inner sep=2.2pt] at (5.95,13.8) {};
+  \node[anchor=north, font=\tiny\bfseries, fill=white, inner sep=1pt] at (5.95,13.52) {CP1};
+
+  \node[circle, fill=coverBrass, inner sep=2.2pt] at (8.85,9.75) {};
+  \node[anchor=west, font=\tiny\bfseries] at (9.08,9.75) {CP2};
+
+  % Titik kemunculan Kuntilanak representatif
+  \foreach \x/\y in {0.6/11.5, 4.35/14.65, 9.95/13.7, 7.1/11.4, 9.28/7.3, 9.2/4.2, 9.05/1.8} {
+    \node[regular polygon, regular polygon sides=3, draw=coverDark, fill=coverDark, inner sep=1.2pt] at (\x,\y) {};
+  }
+
+  % LEGENDA & INFORMASI ARSITEKTUR (lapang di kuadran kiri-bawah)
+  \draw[wordBorder, fill=white, line width=0.6pt] (0.0,1.0) rectangle (7.25,9.85);
+  \fill[wordHeaderBg] (0.0,8.95) rectangle (7.25,9.85);
+  \draw[wordBorder] (0.0,8.95) -- (7.25,8.95);
+  \node[anchor=west, font=\scriptsize\bfseries] at (0.22,9.4) {LEGENDA DENAH \& DIMENSI RUANG};
+
+  \node[circle, fill=coverDark, inner sep=2pt] at (0.45,8.28) {};
+  \node[anchor=west, font=\tiny] at (0.82,8.28) {Titik Awal Pemain (\texttt{PlayerStart\_KamarTidur})};
+
+  \node[circle, fill=coverBrass, inner sep=2pt] at (0.45,7.58) {};
+  \node[anchor=west, font=\tiny] at (0.82,7.58) {Autosave Checkpoint (\texttt{CP1} Ruang Kerja, \texttt{CP2} Lorong)};
+
+  \draw[wordBorder, fill=diagKey] (0.26,6.72) rectangle (0.64,7.06);
+  \node[anchor=west, font=\tiny] at (0.82,6.89) {Objek Teka-Teki, Petunjuk Arsip, dan Item Kunci};
+
+  \node[regular polygon, regular polygon sides=3, draw=coverDark, fill=coverDark, inner sep=1.3pt] at (0.45,6.2) {};
+  \node[anchor=west, font=\tiny] at (0.82,6.2) {Zona Kemunculan Kuntilanak (\texttt{BP\_Shadow}, 12 titik)};
+
+  \draw[->, >=Stealth, dashed, coverBrass, line width=0.95pt] (0.2,5.52) -- (0.7,5.52);
+  \node[anchor=west, font=\tiny] at (0.82,5.52) {Rute Progresi Makro Menuju Gerbang Keluar};
+
+  \draw[wordBorder] (0.2,4.96) -- (7.05,4.96);
+  \node[anchor=west, font=\tiny\bfseries] at (0.24,4.46) {Spesifikasi Geometri Level (\texttt{Lvl\_GriyaSunyata}):};
+  \node[anchor=west, font=\tiny] at (0.24,3.88) {\textbullet{} Tebal dinding standar: 20 cm (uji kolisi 17/17 titik)};
+  \node[anchor=west, font=\tiny] at (0.24,3.32) {\textbullet{} Plafon kamar \& ruang kerja: 3,2 m (arsitektur Indis)};
+  \node[anchor=west, font=\tiny] at (0.24,2.76) {\textbullet{} Plafon lorong batu bata: 2,6 m (lorong sempit)};
+  \node[anchor=west, font=\tiny] at (0.24,2.2) {\textbullet{} Kusen pintu kayu: 2,2 m; gerbang besi luar: 2,4 m};
+
+  % Kompas Utara
+  \draw[->, >=Stealth, coverDark, line width=0.9pt] (6.65,1.4) -- (6.65,2.45);
+  \node[font=\tiny\bfseries] at (6.65,2.72) {U};
+  \node[anchor=west, font=\tiny, text=wordMuted] at (0.24,1.48) {Skala proporsional 1:105 terhadap koordinat UE 5.8};
+\end{tikzpicture}
+\caption{Denah Arsitektur Terukur dan Penempatan Teka-Teki \texttt{Lvl\_GriyaSunyata}}
+\label{fig:floorplan}
+\end{figure}
+
+\section{Ketergantungan Teka-Teki dan Kurva Pacing}
+\noindent Rantai teka-teki disusun sebagai graf asiklik berarah (\textit{Puzzle Dependency Chart}) pada Gambar~\ref{fig:puzzle_dag}. Struktur ini memperlihatkan dua titik pertemuan informasi utama: penggabungan otomatis \textit{Baterai AA} dengan \textit{Senter UV} untuk membuka coretan fosfor \texttt{104.2}, serta pertemuan antara petunjuk frekuensi \texttt{104.2} dengan aliran listrik \textit{Sekring} pada radio tabung di Ruang Kerja.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  doc/.style={rectangle, rounded corners=3.5pt, draw=wordBorder, fill=wordSubBg, line width=0.55pt, text width=2.45cm, minimum height=0.82cm, align=center, font=\tiny},
+  item/.style={rectangle, draw=coverBrass, fill=diagKey, line width=0.7pt, text width=2.45cm, minimum height=0.78cm, align=center, font=\tiny\bfseries},
+  lock/.style={rectangle, draw=coverDark, fill=wordHeaderBg, line width=0.8pt, text width=2.45cm, minimum height=0.82cm, align=center, font=\tiny\bfseries},
+  arr/.style={->, >=Stealth, line width=0.65pt, draw=wordBorder}
+]
+% Grid ortogonal eksplisit: X = 0, 3.15, 6.3, 9.45, 12.6 ; Y = 0, -2.05, -4.15, -6.1
+% Baris 1: Awal Kamar Tidur
+\node[doc]  (surat) at (0, 0)     {Surat 15 Okt 1988\\(Petunjuk Lis Barat)};
+\node[lock] (lis)   at (3.15, 0)  {Lis Dinding Geser\\(\texttt{KT\_Clue\_Lis})};
+\node[item] (klaci) at (6.3, 0)   {Item: Kunci Laci};
+\node[lock] (laci)  at (9.45, 0)  {Laci Meja Tulis\\(Terkunci)};
+\node[doc]  (diary) at (12.6, 0)  {Catatan Harian\\(Kode \texttt{1928})};
+
+% Baris 2: Koper, Auto-Combine, UV, Kunci Kamar
+\node[item] (kkamar) at (0, -2.05)    {Item: Kunci Kamar};
+\node[doc]  (clueuv) at (3.15, -2.05) {Coretan Fosfor\\(\texttt{104.2 MHz})};
+\node[item] (uv)     at (6.3, -2.05)  {Auto-Combine:\\Senter UV Aktif};
+\node[item] (bat)    at (9.45, -2.05) {Item: Baterai AA};
+\node[lock] (koper)  at (12.6, -2.05) {Koper 4 Dial\\(Kode \texttt{1928})};
+
+% Baris 3: Ruang Kerja
+\node[lock] (pkamar)  at (0, -4.15)    {Pintu Kamar $\rightarrow$\\CP1 Ruang Kerja};
+\node[item] (sekring) at (3.15, -4.15) {Item: Sekring\\(Meja Kerja)};
+\node[lock] (fusebox) at (6.3, -4.15)  {Kotak Sekring\\(Listrik ON)};
+\node[lock] (radio)   at (9.45, -4.15) {Radio Tabung\\(\texttt{104.2} $\rightarrow$ \texttt{07:35})};
+\node[lock] (jam)     at (12.6, -4.15) {Jam Bandul 4 Dial\\(Kode \texttt{07:35})};
+
+% Baris 4: Brankas -> Gerbang -> Win
+\node[lock, fill=coverDark, text=white] (win) at (0, -6.1) {WIN ENDING:\\Kamu Lolos};
+\node[lock] (cp2)      at (3.15, -6.1) {CP2 Lorong \&\\Gerbang Besi};
+\node[item] (kgerbang) at (6.3, -6.1)  {Item: Kunci Gerbang};
+\node[lock] (brankas)  at (9.45, -6.1) {Brankas Dinding\\(\texttt{RK\_Puzzle5})};
+\node[item] (kbrankas) at (12.6, -6.1) {Item: Kunci Brankas};
+
+% Koneksi Baris 1 & turun vertikal murni
+\draw[arr] (surat) -- (lis);
+\draw[arr] (lis) -- (klaci);
+\draw[arr] (klaci) -- (laci);
+\draw[arr] (laci) -- (diary);
+\draw[arr] (laci) -- (bat);
+\draw[arr] (diary) -- (koper);
+\draw[arr] (bat) -- (uv);
+\draw[arr] (uv) -- (clueuv);
+
+% Jalur terpisah di kanal Baris 1-2 & Baris 2-3 (ketinggian berbeda agar nol jalur menyatu!)
+\draw[arr, coverBrass] ($(koper.north)+(-0.65cm,0)$) -- ++(0,0.42cm) -| (kkamar.north);
+\draw[arr] ($(koper.south)+(-0.35cm,0)$) -- ++(0,-0.32cm) -| (uv.south);
+\draw[arr, coverBrass] (clueuv.south) -- ++(0,-0.62cm) -| ($(radio.north)+(-0.4cm,0)$);
+
+% Koneksi Baris 3 & Baris 4
+\draw[arr] (kkamar) -- (pkamar);
+\draw[arr] (pkamar) -- (sekring);
+\draw[arr] (sekring) -- (fusebox);
+\draw[arr] (fusebox) -- (radio);
+\draw[arr] (radio) -- (jam);
+\draw[arr] (jam) -- (kbrankas);
+\draw[arr] (kbrankas) -- (brankas);
+\draw[arr] (brankas) -- (kgerbang);
+\draw[arr] (kgerbang) -- (cp2);
+\draw[arr] (cp2) -- (win);
+\end{tikzpicture}
+\caption{Puzzle Dependency Chart (Graf Ketergantungan Teka-Teki dari Prolog hingga Win Ending)}
+\label{fig:puzzle_dag}
+\end{figure}
+
+\noindent Untuk menjaga ritme ketegangan sepanjang 20 menit sesi permainan, perancangan level menyusun kurva naik-turun tekanan psikologis seperti pada Gambar~\ref{fig:tension_curve}. Setelah puncak kecil pada penemuan coretan fosfor dan peralihan ruang gelap di Ruang Kerja, tegangan diturunkan sesaat ketika listrik menyala sebelum memuncak di Lorong Batu Bata akibat kemunculan Kuntilanak.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[xscale=1.18, yscale=0.042]
+  % Grid horizontal tipis
+  \foreach \y in {20,40,60,80,100} {
+    \draw[wordHeaderBg, line width=0.45pt] (0,\y) -- (11.4,\y);
+    \node[anchor=east, font=\scriptsize, text=wordMuted] at (-0.15,\y) {\y\%};
+  }
+  % Sumbu X & Y
+  \draw[->, >=Stealth, wordBorder, line width=0.75pt] (0,0) -- (11.7,0);
+  \draw[->, >=Stealth, wordBorder, line width=0.75pt] (0,0) -- (0,112);
+  \node[rotate=90, anchor=south, font=\scriptsize\bfseries] at (-0.85,56) {Ketegangan};
+
+  % Pembatas Babak Vertikal
+  \foreach \x/\lbl in {1.4/23:32, 3.8/23:38, 6.2/23:44, 8.6/23:52, 10.6/23:57} {
+    \draw[wordBorder, dotted, line width=0.5pt] (\x,0) -- (\x,102);
+    \node[anchor=north, font=\scriptsize] at (\x,-3) {\lbl};
+  }
+  \node[anchor=north, font=\scriptsize] at (0,-3) {23:30};
+
+  % Kurva Pacing
+  \draw[coverDark, line width=1.5pt, smooth]
+    plot coordinates {(0,25) (1.2,40) (2.6,48) (3.8,64) (4.6,55) (5.7,72) (6.7,58) (7.8,76) (9.2,94) (10.2,86) (11.0,22)};
+
+  % Titik Peristiwa (node circle agar bulat sempurna & label bebas sentuhan garis)
+  \node[circle, fill=coverBrass, inner sep=1.9pt] at (0,25) {};
+  \node[anchor=south west, font=\scriptsize\bfseries] at (0.12,38) {Prolog};
+
+  \node[circle, fill=coverBrass, inner sep=1.9pt] at (3.8,64) {};
+  \node[anchor=south, font=\scriptsize\bfseries] at (3.65,71) {UV 104.2 \& CP1};
+
+  \node[circle, fill=coverBrass, inner sep=1.9pt] at (5.7,72) {};
+  \node[anchor=south, font=\scriptsize\bfseries] at (5.45,79) {Ruang Gelap};
+
+  \node[circle, fill=coverBrass, inner sep=1.9pt] at (6.7,58) {};
+  \node[anchor=north, font=\scriptsize\bfseries] at (6.75,51) {Listrik ON};
+
+  \node[circle, fill=coverBrass, inner sep=1.9pt] at (7.8,76) {};
+  \node[anchor=north west, font=\scriptsize\bfseries] at (7.85,73) {Radio \& Brankas};
+
+  \node[circle, fill=coverBrass, inner sep=1.9pt] at (9.2,94) {};
+  \node[anchor=south, font=\scriptsize\bfseries] at (9.2,100) {Klimaks Lorong (CP2)};
+
+  \node[circle, fill=coverBrass, inner sep=1.9pt] at (11.0,22) {};
+  \node[anchor=west, font=\scriptsize\bfseries] at (11.15,22) {Lolos};
+\end{tikzpicture}
+\caption{Kurva Pacing dan Ketegangan Psikologis Sesi Permainan (23:30 s.d. 00:00)}
+\label{fig:tension_curve}
+\end{figure}
+
+\noindent Gambar~\ref{fig:env_showcase} menunjukkan pencahayaan dan komposisi ruang hasil implementasi langsung pada tiga fase utama tersebut di Unreal Engine 5.8.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.32\textwidth}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr\textwidth-1pt\relax]{images/ss_suitcase.png}}
+  \caption{Koper 4 dial (Kamar Tidur)}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.32\textwidth}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr\textwidth-1pt\relax]{images/ss_study.png}}
+  \caption{Ruang Kerja (listrik aktif)}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.32\textwidth}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr\textwidth-1pt\relax]{images/ss_corridor.png}}
+  \caption{Lorong menuju Gerbang}
+\end{subfigure}
+\caption{Dokumentasi Visual Lingkungan dan Properti Teka-Teki Lintas Tiga Babak Utama}
+\label{fig:env_showcase}
+\end{figure}
+
+\section{Validasi Teka-Teki, Kasus Negatif, dan Sistem Ending}
+\noindent Setiap objek teka-teki diuji terhadap tindakan di luar urutan (\textit{negative cases}) agar pemain selalu memperoleh umpan balik logis, seperti dirangkum pada Tabel~\ref{tab:puzzle_matrix}. Adapun tiga kondisi akhir permainan dan dua checkpoint otomatis dirinci pada Tabel~\ref{tab:endings}.
+
+\begin{table}[H]
+\centering
+\caption{Matriks Validasi 6 Rantai Teka-Teki dan Penanganan Kasus Negatif}
+\label{tab:puzzle_matrix}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Objek Puzzle} & \textbf{Syarat Buka} & \textbf{Kasus Negatif Diuji} & \textbf{Umpan Balik Sistem} \\
+\hline
+Laci Meja & \texttt{Kunci Laci} & Dicoba sebelum geser lis dinding & Bunyi \texttt{S\_door\_locked}, pesan "Laci terkunci". \\
+\hline
+Koper 4 Dial & Kombinasi \texttt{1928} & Kode salah (\texttt{0001}), putar 9$\rightarrow$0 & Tutup tetap tertutup; tiap dial memutar halus + suara klik. \\
+\hline
+Coretan UV & \texttt{Senter UV} aktif & Dilihat sebelum Baterai + Senter UV & Aktor tersembunyi (\texttt{HiddenInGame}) sampai auto-combine selesai. \\
+\hline
+Radio Tabung & Daya \texttt{BP\_FuseBox} + \texttt{104.2 MHz} & Diputar sebelum sekring; melewati 107,0 MHz & Menolak tanpa daya; \textit{wrap-around} mulus kembali ke 100,0 MHz. \\
+\hline
+Jam Bandul & Kombinasi \texttt{07:35} & Kode meleset (\texttt{07:34}) & Laci bawah jam tetap terkunci rapat hingga kode tepat. \\
+\hline
+Brankas \& Gerbang & \texttt{Kunci Brankas} / \texttt{Kunci Gerbang} & Dicoba tanpa kunci masing-masing & Suara pengunci logam + pesan status terkunci di layar. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Kondisi Ending dan Mekanisme Penyimpanan Permainan}
+\label{tab:endings}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{4.5cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Status / Ending} & \textbf{Pemicu} & \textbf{Efek di Dalam Gim} \\
+\hline
+Win Ending: \textit{Kamu Lolos} & Gerbang besi dibuka dan pemain melintasi \texttt{PK\_EscapeTrigger} sebelum pukul 00:00. & Layar kemenangan dan narasi penutup aktif, permainan dijeda, dan \texttt{Griya.sav} dihapus agar sesi baru mulai dari awal. \\
+\hline
+Lose Ending 1: \textit{Hilang Akal} & Nilai kewarasan pada \texttt{BPC\_Sanity} mencapai 0 akibat gelap atau serangan \texttt{BP\_Shadow}. & Efek post-process \texttt{BP\_InsanityFX} mencapai puncak, layar kekalahan tampil, dan waktu permainan dijeda. \\
+\hline
+Lose Ending 2: \textit{Terjebak Selamanya} & Timer \texttt{BPC\_Midnight} mencapai 1.200 detik sehingga jam HUD menyentuh 00:00. & Lonceng tengah malam berdentang, layar kekalahan tampil, dan permainan dijeda. \\
+\hline
+Checkpoint 1 (\texttt{SAVE\_RuangKerja}) & Pemain melangkah masuk ke Ruang Kerja setelah pintu kamar terbuka. & Menyimpan progres kamar tidur selesai beserta \textit{Senter UV} dan \textit{Kunci Kamar} ke \texttt{Griya.sav}. \\
+\hline
+Checkpoint 2 (\texttt{SAVE\_Lorong}) & Pemain melewati pintu ruang kerja menuju lorong batu bata. & Memperbarui \texttt{Griya.sav} dengan daya listrik aktif, brankas terbuka, serta \textit{Kunci Gerbang}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\clearpage
+
+%======================================================================
+% BAB 4: TECHNICAL ARCHITECTURE DAN ASSETS NEEDED
+%======================================================================
+\chapter{Technical Architecture dan Assets Needed}
+
+\section{Arsitektur Sistem Blueprint dan Aliran Data}
+\noindent Seluruh logika gim disusun menggunakan 28 Blueprint modular tanpa kode C++ kustom agar mudah dikompilasi ulang lintas platform (Windows, Linux, dan macOS) tanpa ketergantungan kompilator eksternal. Gambar~\ref{fig:blueprint_arch} memperlihatkan pemisahan tanggung jawab ke dalam empat lapisan arsitektur utama beserta jalur aliran datanya.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={rectangle, draw=wordBorder, fill=white, line width=0.6pt, text width=3.55cm, minimum height=1.05cm, align=center, font=\scriptsize, inner sep=4pt},
+  arr/.style={->, >=Stealth, line width=0.65pt, draw=wordBorder}
+]
+% Grid ortogonal eksplisit: X = 0, 4.45, 8.9 ; Y = 0, -2.05, -4.15, -6.25
+% Lapisan 1: Kontrol
+\node[box, fill=diagKey] (char) at (0, 0)    {\textbf{\texttt{BP\_GriyaCharacter}}\\Enhanced Input\\(WASD, Shift, E, F, Tab, Esc)};
+\node[box]               (gm)   at (4.45, 0) {\textbf{\texttt{BP\_GriyaGameMode}}\\Kontrol sesi, spawn,\\dan transisi ending};
+\node[box]               (bfl)  at (8.9, 0)  {\textbf{\texttt{BFL\_Griya}}\\Fungsi utilitas pesan,\\ending, dan pembantu global};
+
+% Lapisan 2: Komponen
+\node[box] (comp1) at (0, -2.05)    {\textbf{\texttt{BPC\_Interaction}}\\Raycast fokus, \texttt{BPC\_Hands},\\dan \texttt{BPC\_TorchBob}};
+\node[box] (comp2) at (4.45, -2.05) {\textbf{\texttt{BPC\_Inventory}}\\8 slot item, auto-combine\\Senter UV + Baterai AA};
+\node[box] (comp3) at (8.9, -2.05)  {\textbf{\texttt{BPC\_Sanity} \& \texttt{Midnight}}\\Kewarasan, \texttt{BP\_InsanityFX},\\dan jam 23:30-00:00};
+
+% Lapisan 3: Dunia 3D
+\node[box] (world1) at (0, -4.15)    {\textbf{\texttt{BPI\_Interactable}}\\Kontrak antarmuka tunggal\\untuk semua objek 3D};
+\node[box] (world2) at (4.45, -4.15) {\textbf{Aktor Teka-Teki}\\\texttt{Openable}, \texttt{CombinationLock},\\\texttt{FuseBox}, \texttt{Radio}, \texttt{UVClue}};
+\node[box] (world3) at (8.9, -4.15)  {\textbf{Lingkungan \& Pemicu}\\\texttt{BP\_Shadow}, \texttt{BP\_Lightning},\\\texttt{Checkpoint}, \texttt{EscapeTrigger}};
+
+% Lapisan 4: Output
+\node[box, fill=wordHeaderBg] (ui)  at (0, -6.25)    {\textbf{Antarmuka (UMG)}\\\texttt{WBP\_Menu}, \texttt{InteractionHUD},\\\texttt{InventoryWheel}, \texttt{UI\_Horror}};
+\node[box, fill=wordHeaderBg] (aud) at (4.45, -6.25) {\textbf{Audio 4 Kanal (\texttt{BPC\_Sound})}\\Musik, Suasana, Suara,\\dan Efek (54 \texttt{SoundWave})};
+\node[box, fill=wordHeaderBg] (sav) at (8.9, -6.25)  {\textbf{Persistensi SaveGame}\\\texttt{Griya.sav} (\texttt{BP\_GriyaSave})\\\& \texttt{Pengaturan.sav}};
+
+% Label Lapisan di Kiri
+\node[anchor=east, font=\scriptsize\bfseries, align=right] at (-2.15, 0)     {Lapisan 1\\Kontrol};
+\node[anchor=east, font=\scriptsize\bfseries, align=right] at (-2.15, -2.05) {Lapisan 2\\Komponen};
+\node[anchor=east, font=\scriptsize\bfseries, align=right] at (-2.15, -4.15) {Lapisan 3\\Dunia 3D};
+\node[anchor=east, font=\scriptsize\bfseries, align=right] at (-2.15, -6.25) {Lapisan 4\\Output};
+
+% Panah Aliran Data 100% ortogonal melalui kanal kosong dengan ketinggian berbeda (nol jalur menyatu!)
+\draw[arr] (char) -- (comp1);
+\draw[arr] ($(char.south)+(0.6cm,0)$) -- ++(0,-0.26cm) -| (comp2.north);
+\draw[arr] (gm.south) -- ++(0,-0.54cm) -| ($(comp3.north)+(-0.6cm,0)$);
+\draw[arr] (bfl) -- (comp3);
+
+\draw[arr] (comp1) -- (world1);
+\draw[arr, <->] (comp2) -- (world2);
+\draw[arr, <->] (comp3) -- (world3);
+\draw[arr] (world1) -- (world2);
+
+\draw[arr] (world1) -- (ui);
+\draw[arr] (world2) -- (aud);
+\draw[arr] (world3) -- (sav);
+
+% Jalur BPC_Inventory -> UMG melintasi koridor vertikal kosong antara kolom 1 dan kolom 2 (X = 2.225)
+\draw[arr, coverBrass] ($(comp2.west)+(0,-0.15cm)$) -- (2.225,-2.2) -- (2.225,-5.2) -| ($(ui.north)+(0.65cm,0)$);
+% Jalur BFL_Griya -> SaveGame lewat sisi kanan luar (X = 11.2)
+\draw[arr] (bfl.east) -- (11.2, 0) |- (sav.east);
+\end{tikzpicture}
+\caption{Diagram Arsitektur Sistem Blueprint 4 Lapisan dan Aliran Data Unreal Engine 5.8}
+\label{fig:blueprint_arch}
+\end{figure}
+
+\section{2D Assets, 3D Assets, dan Sound Assets}
+\noindent Seluruh aset visual 2D, model 3D, dan audio yang terpasang di dalam repositori proyek dirangkum secara terstruktur pada Tabel~\ref{tab:assets_2d}, Tabel~\ref{tab:assets_3d}, dan Tabel~\ref{tab:assets_audio}.
+
+\begin{table}[H]
+\centering
+\caption{Daftar Aset 2D, Material PBR, dan Tipografi Antarmuka}
+\label{tab:assets_2d}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{4.0cm}|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Kategori} & \textbf{Rincian Aset} & \textbf{Keterangan / Resolusi} \\
+\hline
+Tekstur PBR (10 Set Permukaan) & \texttt{painted\_plaster\_wall}, \texttt{weathered\_brown\_planks}, \texttt{floor\_tiles\_06}, \texttt{castle\_brick\_02\_red}, \texttt{stone\_tiles\_02}, \texttt{dark\_wood}, \texttt{rusty\_metal\_02}, \texttt{brown\_mud\_leaves\_01}, dan \texttt{T\_Sky\_Night}. & Sumber Poly Haven (CC0), resolusi 1K-2K dipetakan lewat \texttt{M\_Griya\_Surface}. \\
+\hline
+Antarmuka (UI/HUD) & Ikon senter, kunci, baterai, sekring, cincin roda inventaris, shading menu utama, serta font \textit{TeX Gyre Pagella}, \textit{TeX Gyre Chorus}, dan \textit{Latin Modern Mono}. & Terpasang di \texttt{/Game/\allowbreak GriyaSunyata/\allowbreak UI}. \\
+\hline
+Dokumen dan Decal & Teks Surat 1988, Catatan Harian Purbasari, potret keluarga (\texttt{PortraitIbu}, \texttt{PortraitKeluarga}), dan coretan UV \texttt{104.2}. & Ditampilkan lewat \texttt{WBP\_InteractionHUD} dan \texttt{BP\_UVClue}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Daftar Model 3D Karakter, Arsitektur, dan Properti}
+\label{tab:assets_3d}
+\footnotesize\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{4.0cm}|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Kategori} & \textbf{Rincian Model 3D} & \textbf{Catatan Teknis} \\
+\hline
+Karakter & Tangan sudut pandang orang pertama (kiri pemegang senter, kanan interaksi) dan model sosok Kuntilanak (\texttt{kuntilanak}). & Tangan dari HuskySkullz (CC BY 4.0); total 69 static mesh non-Nanite ($\le 3.091$ segitiga). \\
+\hline
+Arsitektur Modular & Dinding kamar tidur, ruang kerja, lorong batu bata, jendela krepyak berjeruji, kusen dan daun pintu kayu, gerbang besi, pagar pilar, serta vegetasi hutan. & Kolisi padat teruji 17/17 titik tanpa tembus dinding saat sprint. \\
+\hline
+Properti Puzzle & Ranjang ukir, nakas, lampu minyak, lis dinding geser, meja tulis + laci, koper tua + 4 dial, kotak sekring, radio tabung, jam bandul + 4 dial, dan brankas baja. & Setiap properti memiliki pivot engsel/rel animasi dan material masing-masing. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Klasifikasi 54 Aset Audio dalam Empat Kanal SoundClass}
+\label{tab:assets_audio}
+\footnotesize\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{4.0cm}|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Kanal Audio} & \textbf{Contoh Aset Utama} & \textbf{Fungsi \& Kalibrasi} \\
+\hline
+Musik (\texttt{SC\_Griya\_Musik}) & Tema latar rumah tua (\texttt{M\_music\_game}) dan isyarat kemunculan hantu (\texttt{M\_music\_ghost}). & Membangun suasana latar halus; mode looping \texttt{PLAY\_WHEN\_SILENT}. \\
+\hline
+Suasana (\texttt{SC\_Griya\_Suasana}) & Hujan atap dan jendela (\texttt{S\_amb\_rain}), hutan malam (\texttt{S\_amb\_forest}), statis radio, detak jam, petir, detak jantung. & Memberi kesan ruang hidup dengan atenuasi jarak spasial (\texttt{ATT\_Griya\_*}). \\
+\hline
+Narasi (\texttt{SC\_Griya\_Suara}) & 12 rekaman suara berbahasa Indonesia: prolog (3 bagian), bacaan surat dan diary, siaran radio \texttt{07:35}, peringatan jam, dan 3 ending. & Menyampaikan cerita dan petunjuk puzzle secara audio jernih tanpa clipping. \\
+\hline
+Efek (\texttt{SC\_Griya\_Efek}) & Langkah kaki (kayu, batu, tanah), klik senter, geser lis, klik dial, buka laci/koper/brankas/gerbang, lonceng 00:00, dan suara Kuntilanak. & Umpan balik seketika bagi setiap interaksi dan pergerakan pemain. \\
+\hline
+\end{tabularx}
+\end{table}
 
 \section{Animation Assets}
-\teamBadges{\badgeDanny}
+\noindent Aset animasi terdiri atas dua kelompok: animasi tangan sudut pandang orang pertama (lengan kiri pemegang senter dengan ayunan jalan dari \texttt{BPC\_TorchBob} serta gerak tangan kanan melalui \texttt{BPC\_Hands}) dan animasi mekanikal properti berbasis timeline Blueprint pada \texttt{BP\_Openable} serta \texttt{BP\_LockDial}. Rincian gerak dan parameter pivot aktual dicatat pada Tabel~\ref{tab:assets_anim}.
 
-\begin{boxDanny}
-\textbf{Kebutuhan Aset Animasi Skeletal \& Rigging:}
-\begin{itemize}
-  \item \textbf{Character Animations (Player):}
-    \begin{itemize}
-      \item Animasi tangan meraih (\textit{reach out}), memegang senter UV, memutar kunci, dan menekan dial brankas.
-    \end{itemize}
-  \item \textbf{Environment \& Prop Animations:}
-    \begin{itemize}
-      \item Pintu kayu jati berayun perlahan dengan engsel kaku yang macet di tengah jalan.
-      \item Laci lemari tua ditarik keluar dengan sedikit hentakan akibat debu yang menyumbat rel.
-      \item Jarum jam dinding analog berputar mulus saat kenop waktu disetel.
-      \item Pintu rak buku bergeser membuka lorong rahasia diiringi gemuruh batu bata.
-      \item Pegas kait gembok memantul keluar (\textit{spring pop}) saat kode terbuka.
-    \end{itemize}
-\end{itemize}
-\end{boxDanny}
+\begin{table}[H]
+\centering
+\caption{Ringkasan Aset Animasi Tangan dan Properti Mekanikal}
+\label{tab:assets_anim}
+\footnotesize\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Kelompok Animasi} & \textbf{Komponen / Properti} & \textbf{Parameter Gerak Aktual} \\
+\hline
+Tangan Kiri (Senter) & \texttt{BPC\_TorchBob}, \texttt{BPC\_Hands} & Ayunan ritmis mengikuti kecepatan jalan/sprint dan transisi nyala-mati senter. \\
+\hline
+Tangan Kanan (Aksi) & \texttt{BPC\_Hands} (interaksi 3D) & Animasi meraih barang, menggeser lis dinding, memutar kunci, dan memasang sekring. \\
+\hline
+Bukaan Engsel (Rotasi) & Tutup koper, daun pintu, brankas, gerbang & Tutup koper $-100^\circ$; pintu kamar $-90^\circ$; pintu lorong, brankas, dan gerbang $+90^\circ$. \\
+\hline
+Geser Linear \& Dial & Lis dinding, laci meja, laci jam, 8 dial & Lis geser $-125$ cm; laci meja $-45$ cm; laci jam $-32$ cm; dial berputar $36^\circ$ per angka (0-9). \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Code dan Blueprint Architecture}
+\noindent Tabel~\ref{tab:assets_code} mengelompokkan 28 Blueprint aktif berdasarkan lima domain fungsionalnya.
+
+\begin{table}[H]
+\centering
+\caption{Arsitektur 28 Blueprint Utama Unreal Engine 5.8}
+\label{tab:assets_code}
+\footnotesize\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash\scriptsize}p{5.8cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Kelompok} & {\footnotesize\textbf{Nama Blueprint}} & \textbf{Fungsi} \\
+\hline
+Core dan Save & \texttt{BFL\_Griya}, \texttt{BP\_GriyaSave}, \texttt{BP\_GriyaSettings}, \texttt{BP\_GriyaGameMode}, \texttt{BP\_MenuGameMode} & Utilitas pesan/ending, penyimpanan progres (\texttt{Griya.sav}), penyimpanan pengaturan (\texttt{Pengaturan.sav}), dan kontrol mode gim. \\
+\hline
+Player dan Survival & \texttt{BP\_GriyaCharacter}, \texttt{BPC\_Sanity}, \texttt{BPC\_Midnight}, \texttt{BPC\_Hands}, \texttt{BPC\_Sound}, \texttt{BPC\_TorchBob}, \texttt{BPC\_Tutorial}, \texttt{BP\_InsanityFX} & Pergerakan, sprint/stamina, kalkulasi kewarasan, timer tengah malam, animasi tangan, audio langkah, petunjuk kontrol, dan efek distorsi. \\
+\hline
+Interaksi dan Inventaris & \texttt{BPI\_Interactable}, \texttt{BPC\_Interaction}, \texttt{BP\_InteractableBase}, \texttt{BP\_Openable}, \texttt{BPC\_Inventory}, \texttt{BP\_Pickup} & Raycast fokus objek, perilaku buka-tutup pintu/laci/brankas/gerbang, pengambilan barang, serta inventaris 8 slot + auto-combine. \\
+\hline
+Puzzle dan Lingkungan & \texttt{BP\_CombinationLock}, \texttt{BP\_LockDial}, \texttt{BP\_UVClue}, \texttt{BP\_FuseBox}, \texttt{BP\_Radio}, \texttt{BP\_Checkpoint}, \texttt{BP\_Shadow}, \texttt{BP\_Lightning}, \texttt{BP\_EscapeTrigger} & Validasi gembok 4 digit, visibilitas UV, sirkuit sekring, frekuensi radio, autosave, kemunculan Kuntilanak, petir, dan pemicu lolos. \\
+\hline
+Antarmuka (UMG) & \texttt{WBP\_Menu}, \texttt{WBP\_InteractionHUD}, \texttt{WBP\_InventoryWheel}, \texttt{WBP\_InvSlot}, \texttt{UI\_Horror} & Menu utama, film loading 5 shot, menu jeda, pengaturan, HUD narasi/catatan/jam/stamina, dan roda inventaris. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Optimasi Performa, Build Lintas Platform, dan Hasil QA}
+\noindent Validasi akhir dilakukan melalui skrip pengujian otomatis \texttt{pie\_playthrough.py}, audit kolisi dinding \texttt{audit\_collision.py}, serta pengukuran performa pada build mandiri. Seluruh aset dikemas dalam konfigurasi \textit{Shipping} tanpa kode C++ kustom sehingga tiap target sistem operasi dapat langsung di-cook: installer satu file NSIS 3.10 untuk Windows (\texttt{GriyaSunyata\_Setup.exe}), paket aplikasi universal Intel dan Apple Silicon untuk macOS 14 ke atas dengan dukungan shader \texttt{SF\_METAL\_SM5} serta \texttt{SF\_METAL\_SM6} (\texttt{GriyaSunyata\_Mac.dmg}), dan arsip Vulkan untuk Linux (\texttt{GriyaSunyata\_Linux.tar.gz}) dengan pengaturan \texttt{r.PSOPrecache.GlobalShaders=0} guna menjaga kestabilan driver AMD Mesa RADV.
+
+Pada sisi rendering, radius lampu \textit{deferred} dibatasi secara terukur (4,2 m untuk lampu minyak, 6,2 m untuk bohlam gantung, dan 7,2 m untuk cahaya bulan) guna menurunkan beban GPU dari 7,0 ms ke 5,5 ms di grafis terintegrasi, sementara peluncuran pertama menjalankan pengukuran FPS otomatis untuk memilih preset grafis optimal. Tabel~\ref{tab:qa_results} merangkum seluruh metrik kualitas akhir yang dicapai.
+
+\begin{table}[H]
+\centering
+\caption{Ringkasan Hasil Optimasi Performa dan Pengujian Kualitas (QA)}
+\label{tab:qa_results}
+\footnotesize\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Aspek Pengujian} & \textbf{Hasil Terukur} & \textbf{Keterangan Teknis} \\
+\hline
+Performa Frame Rate & 9 FPS (bawaan) $\rightarrow$ 71 FPS (Menu) / 68 FPS (Kamar Tidur) & Diukur di Ryzen 5 5600G + iGPU Radeon Vega 7 (Linux, 1920$\times$1080, preset Rendah); profil editor non-Lumen mencapai 70-95 FPS. \\
+\hline
+Ukuran Proyek Bersih & 348 MB $\rightarrow$ 301 MB & Penghematan lewat deduplikasi tekstur, batas resolusi 1K-2K, dan penonaktifan plugin tidak terpakai (\texttt{GameplayStateTree}). \\
+\hline
+Uji Fungsional Otomatis & 80/80 skenario lulus & Mencakup alur penuh, semua kasus negatif, dial \& radio \textit{wrap-around}, 2 checkpoint, 3 ending, dan 0 \textit{Blueprint runtime error}. \\
+\hline
+Audit Kolisi Fisik & 17/17 titik batas lulus & Seluruh dinding, sudut ruangan, furnitur, dan pintu tertutup rapat tanpa tembus dinding saat sprint. \\
+\hline
+Paket Distribusi Build & Win (\texttt{.exe} 445 MB), Mac (\texttt{.dmg} 630 MB), Linux (\texttt{.tar.gz}) & Build Shipping tanpa C++; konfigurasi \texttt{r.PSOPrecache.GlobalShaders=0} menjaga stabilitas driver AMD Mesa RADV di Linux. \\
+\hline
+\end{tabularx}
+\end{table}
 
 \clearpage
 
 %======================================================================
-% BAB 5: SCHEDULE & MILESTONES
+% BAB 5: PRODUCTION SCHEDULE DAN RISK MANAGEMENT
 %======================================================================
-\chapter{Schedule}
+\chapter{Production Schedule dan Risk Management}
 
-\noindent Garis waktu proyek dirancang sepanjang 16 minggu masa perkuliahan dengan target tonggak pencapaian (\textit{milestones}) terukur bagi setiap anggota kelompok:
+\section{Gantt Chart dan Milestone Pengembangan 16 Minggu}
+\noindent Pengembangan selama satu semester (16 minggu) dibagi ke dalam lima paket kerja pada empat milestone utama dengan lintasan paralel antara aset visual 3D dan penulisan narasi di minggu ke-5 hingga ke-8. Gambar~\ref{fig:gantt} dan Tabel~\ref{tab:schedule} menampilkan jadwal dan keluaran terukur tiap tahap.
 
-\section{Milestone 1: <Object \#1> Core Mechanics \& Graybox Prototype (Minggu 1 -- 4)}
-\teamBadges{\badgeHafidz}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[xscale=0.66, yscale=0.66]
+  % Header Minggu 1..16 (kolom kiri lebar & tipografi jelas)
+  \fill[wordHeaderBg] (0,5.2) rectangle (22.8,6.15);
+  \draw[wordBorder, line width=0.6pt] (0,0) rectangle (22.8,6.15);
+  \draw[wordBorder, line width=0.6pt] (0,5.2) -- (22.8,5.2);
+  \draw[wordBorder, line width=0.6pt] (6.8,0) -- (6.8,6.15);
+  \node[anchor=west, font=\scriptsize\bfseries] at (0.22,5.67) {Tahapan / Milestone};
 
-\begin{boxHafidz}
-\textbf{Fokus Pengerjaan Milestone 1 (Sistem Inti \& Prototipe Ruang):}
-\begin{itemize}[noitemsep]
-  \item \textbf{Pemrograman Mekanik (Hafidz):} Implementasi first-person movement, sistem raycast \textit{LineTrace} interaksi via \texttt{BPI\_InteractableInterface}, dan inventaris dasar 8 slot.
-  \item \textbf{Sistem Gembok Awal (Hafidz):} Pembuatan prototipe fungsional gembok kombinasi angka 4 digit dan sistem verifikasi string password.
-  \item \textbf{Level Design Graybox (Hafidz \& Danny):} Pembangunan layout ruang menggunakan geometri BSP/primitif (Kamar Tidur, Ruang Kerja, dan Lorong Gerbang) untuk validasi skala ruang dan jarak pandang.
-\end{itemize}
-\end{boxHafidz}
+  \foreach \w in {1,...,16} {
+    \pgfmathsetmacro{\x}{6.8 + \w - 1}
+    \draw[wordHeaderBg, line width=0.45pt] (\x,0) -- (\x,5.2);
+    \node[font=\tiny\bfseries] at (\x+0.5,5.67) {M\w};
+  }
+  % Garis batas milestone setiap 4 minggu
+  \foreach \m in {4,8,12} {
+    \draw[wordBorder, dashed, line width=0.55pt] (6.8+\m,0) -- (6.8+\m,5.2);
+  }
 
-\section{Milestone 2A: <Object \#2> 3D Art Assets, Texturing \& Environment (Minggu 5 -- 8)}
-\teamBadges{\badgeDanny}
+  % Baris Tugas
+  \foreach \y/\lbl in {
+    4.2/{M1: Graybox \& Sistem Inti},
+    3.2/{M2A: Aset 3D \& Cahaya},
+    2.2/{M2B: Narasi \& 3 Ending},
+    1.2/{M3: Audio 4 Kanal \& UI},
+    0.2/{M4: QA 80/80 \& Build Final}
+  } {
+    \draw[wordHeaderBg, line width=0.45pt] (0,\y-0.2) -- (22.8,\y-0.2);
+    \node[anchor=west, font=\scriptsize\bfseries] at (0.2,\y+0.3) {\lbl};
+  }
 
-\begin{boxDanny}
-\textbf{Fokus Pengerjaan Milestone 2A (Aset Visual Lingkungan \& Pencahayaan):}
-\begin{itemize}[noitemsep]
-  \item \textbf{Pemodelan Lingkungan (Danny):} Pembangunan kit modular dinding kolonial, kusen pintu kayu jati, jendela krepyak jeruji, dan perabot antik.
-  \item \textbf{Texturing PBR (Danny):} Pembuatan material bertekstur kayu jati lapuk, ubin semen vintage, dan logam kuningan berkarat di Blender dan Substance Painter.
-  \item \textbf{Pencahayaan Atmosferik (Danny):} Setup pencahayaan dinamis UE5 Lumen, bayangan lentera bergetar, dan partikel kabut debu melayang (Niagara VFX).
-\end{itemize}
-\end{boxDanny}
+  % Batang Gantt
+  \fill[coverDark]  (6.8+0, 4.22) rectangle (6.8+4, 4.78);
+  \fill[coverBrass] (6.8+4, 3.22) rectangle (6.8+8, 3.78);
+  \fill[wordMuted]  (6.8+4, 2.22) rectangle (6.8+8, 2.78);
+  \fill[coverDark]  (6.8+8, 1.22) rectangle (6.8+12, 1.78);
+  \fill[coverBrass] (6.8+12, 0.22) rectangle (6.8+16, 0.78);
 
-\section{Milestone 2B: <Object \#2> Narrative Lore, Clue Artifacts \& Journals (Minggu 5 -- 8)}
-\teamBadges{\badgeAlfiz}
+  % Label PIC di dalam batang
+  \node[white, font=\tiny\bfseries] at (6.8+2, 4.5) {Hafidz, Danny};
+  \node[white, font=\tiny\bfseries] at (6.8+6, 3.5) {Danny (Paralel)};
+  \node[white, font=\tiny\bfseries] at (6.8+6, 2.5) {Alfiz (Paralel)};
+  \node[white, font=\tiny\bfseries] at (6.8+10, 1.5) {Pralambang, Danny};
+  \node[white, font=\tiny\bfseries] at (6.8+14, 0.5) {Seluruh Tim};
+\end{tikzpicture}
+\caption{Gantt Chart Jadwal Produksi 16 Minggu Griya Sunyata}
+\label{fig:gantt}
+\end{figure}
 
-\begin{boxAlfiz}
-\textbf{Fokus Pengerjaan Milestone 2B (Worldbuilding \& Artefak Petunjuk):}
-\begin{itemize}[noitemsep]
-  \item \textbf{Naskah Jurnal \& Lore (Alfiz):} Penulisan 6 lembar catatan harian keluarga Raden Mas Purbasari lengkap dengan ejaan lama dan puisi petunjuk sandi jam.
-  \item \textbf{Integrasi Puzzle Narrative (Alfiz):} Sinkronisasi teks sandi pada dinding kamar dengan kunci kombinasi brankas dan frekuensi radio kuno.
-  \item \textbf{Ending Branches (Alfiz):} Perancangan dua variasi ending narasi: \textit{True Escape} (meloloskan diri saat fajar) dan \textit{Trapped Forever} (kehabisan waktu survival).
-\end{itemize}
-\end{boxAlfiz}
+\begin{table}[H]
+\centering
+\caption{Ringkasan Jadwal dan Milestone Pengembangan 16 Minggu}
+\label{tab:schedule}
+\small
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{2.1cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Milestone} & \textbf{Waktu} & \textbf{Penanggung Jawab} & \textbf{Target Keluaran Utama} \\
+\hline
+Milestone 1 & Minggu 1-4 & Hafidz, Danny & Prototipe graybox 4 area, kontrol orang pertama, raycast \texttt{BPI\_Interactable}, inventaris 8 slot, dan gembok 4 dial. \\
+\hline
+Milestone 2A & Minggu 5-8 & Danny & Model 3D rumah Indis, 10 set material PBR Poly Haven, pencahayaan senter/lampu minyak, efek hujan-petir, dan animasi tangan. \\
+\hline
+Milestone 2B & Minggu 5-8 & Alfiz & Naskah prolog 3 halaman, Surat 1988, Catatan Harian, coretan UV \texttt{104.2}, siaran radio \texttt{07:35}, dan 3 cabang ending. \\
+\hline
+Milestone 3 & Minggu 9-12 & Pralambang, Danny & Integrasi 54 aset audio dalam 4 kanal, 12 rekaman narasi Indonesia, menu utama, film loading 5 shot, dan HUD lengkap. \\
+\hline
+Milestone 4 & Minggu 13-16 & Seluruh Tim & Optimasi performa 68-95 FPS (Vega 7), audit kolisi 17/17, uji otomatis 80/80 lulus, dan build lintas platform siap demo. \\
+\hline
+\end{tabularx}
+\end{table}
 
-\section{Milestone 3: <Object \#3> Audio Spatialization, Atmospheric VFX \& UI Polish (Minggu 9 -- 12)}
-\teamBadges{\badgeLambang}
+\section{Rincian Pelaksanaan Tiap Milestone}
+\begin{enumerate}
+  \item Milestone 1 (Minggu 1-4): Hafidz membangun karakter orang pertama, komponen interaksi raycast, inventaris 8 slot, dan purwarupa gembok 4 dial. Danny menyusun geometri graybox empat area untuk menguji skala ruang, lebar kusen 2,2 m, dan rute eksplorasi sebelum produksi aset final.
+  \item Milestone 2A (Minggu 5-8): Danny mengganti seluruh blok graybox dengan arsitektur Indis, furnitur antik, dan properti puzzle di Blender 5.3 serta Unreal Engine 5.8, memasang 10 set material PBR Poly Haven, dan menata pencahayaan senter, lampu minyak, bohlam gantung, serta hujan luar ruang.
+  \item Milestone 2B (Minggu 5-8): Paralel dengan aset 3D, Alfiz menyelesaikan naskah prolog, teks Surat 1988, Catatan Harian, petunjuk coretan fosfor, serta transkrip radio, lalu mengaitkan pemicu ketiga ending pada \texttt{BPC\_Sanity}, \texttt{BPC\_Midnight}, dan \texttt{BP\_EscapeTrigger}.
+  \item Milestone 3 (Minggu 9-12): Pralambang mengintegrasikan 54 aset audio pada empat \texttt{SoundClass} bebas clipping beserta 12 rekaman suara bahasa Indonesia. Menu utama, panel pengaturan dengan penyimpanan otomatis, film transisi 5 shot, HUD kewarasan, jam, stamina, dan roda inventaris dirampungkan bersama tim.
+  \item Milestone 4 (Minggu 13-16): Seluruh tim menjalankan \texttt{pie\_playthrough.py} (80/80 lulus) dan \texttt{audit\_collision.py} (17/17 lulus), memangkas ukuran proyek dari 348 MB ke 301 MB, serta mengemas build Shipping untuk Windows, Linux, dan macOS.
+\end{enumerate}
 
-\begin{boxLambang}
-\textbf{Fokus Pengerjaan Milestone 3 (Audio Spasial \& Polishing UI):}
-\begin{itemize}[noitemsep]
-  \item \textbf{Implementasi MetaSounds (Lambang):} Desain suara ambien hujan badai luar, desau angin ventilasi, suara decit kayu berongga, dan efek klik mekanikal gembok.
-  \item \textbf{Audio Spasialisasi 3D (Lambang):} Kalibrasi redaman suara pintu dan dinding (\textit{sound attenuation \& occlusion}) agar bisikan dan detak jam terdengar diegetik.
-  \item \textbf{Integrasi UI \& HUD (Lambang \& Danny):} Implementasi widget inventaris diegetik, layar inspeksi dokumen kuno, serta crosshair adaptif.
-\end{itemize}
-\end{boxLambang}
+\section{Manajemen Risiko Produksi}
+\noindent Tabel~\ref{tab:risks} merangkum empat risiko teknis dan operasional utama selama 16 minggu produksi beserta langkah mitigasi yang telah diterapkan dan diverifikasi.
 
-\section{Milestone 4: <Object \#4> QA Playtesting, Balancing \& Final Build (Minggu 13 -- 16)}
-\teamBadges{\badgeLambang \quad \badgeHafidz \\[0.15cm] \badgeAlfiz \quad \badgeDanny}
-
-\begin{boxLambang}
-\textbf{Fokus Pengerjaan Milestone 4 (Pengujian Kualitas \& Peluncuran - Project Lead):}
-\begin{itemize}[noitemsep]
-  \item \textbf{Playtesting \& Usability (Lambang \& Seluruh Tim):} Uji coba kepada mahasiswa sekelas untuk mengukur kurva kesulitan puzzle (\textit{puzzle solve time}) dan mendeteksi kebingungan arah petunjuk.
-  \item \textbf{Penyeimbangan Tingkat Kesulitan (Lambang \& Hafidz):} Penambahan petunjuk visual halus (\textit{environmental breadcrumbs}) jika pemain terjebak lebih dari 10 menit pada satu teka-teki.
-  \item \textbf{Optimasi \& Final Packaging (Lambang \& Seluruh Tim):} Profiling frame-rate dengan Unreal Insights, pengaturan level LOD mesh, dan pengemasan build eksekutabel (\textit{Windows 64-bit Standalone Shipping Build}) siap rilis.
-\end{itemize}
-\end{boxLambang}
-
-\vspace{0.8cm}
-\begin{center}
-\rule{0.6\textwidth}{1pt}\\[0.3cm]
-{\small\sffamily\textbf{-- AKHIR DOKUMEN DESAIN GAME (GDD) UTS PPG GASAL 2026/2027 --}}\\
-{\footnotesize\sffamily Kelompok 4 TRPL UGM: Pralambang Bhayangkara Y. (Ketua) | Hafidz Rizqullah P. | Alfiz Desta Ariant P. | Danny Setiawan}
-\end{center}
+\begin{table}[H]
+\centering
+\caption{Matriks Identifikasi dan Mitigasi Risiko Produksi}
+\label{tab:risks}
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\centering\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wordHeaderBg}
+\textbf{Kategori Risiko} & \textbf{Dampak} & \textbf{Potensi Masalah} & \textbf{Mitigasi yang Diterapkan} \\
+\hline
+Performa di GPU Terintegrasi & Tinggi & Lumen bawaan UE 5.8 menurunkan frame rate hingga 9 FPS pada laptop non-dGPU. & Penambahan preset \textit{Rendah} non-Lumen, pembatasan radius lampu \textit{deferred}, dan auto-benchmark FPS saat start pertama (hasil 68-71 FPS). \\
+\hline
+Stabilitas Driver Shader Linux & Tinggi & Precompile shader global memicu crash pada driver AMD Mesa (RADV). & Pengaturan \texttt{r.PSOPrecache.GlobalShaders=0} di \texttt{Config/Linux/LinuxEngine.ini} sambil tetap menjaga precompile shader material. \\
+\hline
+Kebuntuan Alur Teka-Teki & Sedang & Pemain mencoba objek di luar urutan atau kehilangan konteks petunjuk antar ruangan. & Validasi prasyarat pada setiap aktor, pesan umpan balik konsisten, uji otomatis 80/80 kasus, dan 2 titik autosave checkpoint. \\
+\hline
+Ketergantungan Kompilator C++ & Sedang & Build lintas OS gagal di mesin anggota lain yang tidak memasang Visual Studio / Xcode penuh. & Arsitektur 100\% Blueprint murni dengan plugin \texttt{GameplayStateTree} nonaktif sehingga proyek langsung dapat di-cook lintas OS. \\
+\hline
+\end{tabularx}
+\end{table}
 
 \end{document}
